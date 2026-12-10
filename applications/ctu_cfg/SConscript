@@ -1,0 +1,9 @@
+from building import *
+
+cwd     = GetCurrentDir()
+src     = Glob('*.c') + Glob('*.cpp')
+CPPPATH = [cwd, str(Dir('#'))]
+
+ctu_cfg = DefineGroup('ctu_cfg', src, depend = [''], CPPPATH = CPPPATH)
+
+Return('ctu_cfg')

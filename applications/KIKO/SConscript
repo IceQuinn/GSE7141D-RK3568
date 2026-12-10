@@ -1,0 +1,9 @@
+from building import *
+
+cwd     = GetCurrentDir()
+src     = Glob('*.c') + Glob('*.cpp')
+CPPPATH = [cwd, str(Dir('#'))]
+
+kiko = DefineGroup('kiko', src, depend = [''], CPPPATH = CPPPATH)
+
+Return('kiko')

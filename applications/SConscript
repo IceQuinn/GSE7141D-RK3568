@@ -1,0 +1,20 @@
+from building import *
+
+cwd     = GetCurrentDir()
+src     = Glob('*.c') + Glob('*.cpp')
+CPPPATH = [cwd, str(Dir('#'))]
+
+group = DefineGroup('Applications', src, depend = [''], CPPPATH = CPPPATH)
+
+# ������Ŀ¼
+group = group + SConscript('meas/SConscript')
+group = group + SConscript('drv/SConscript')
+group = group + SConscript('relay/SConscript')
+group = group + SConscript('event/SConscript')
+group = group + SConscript('ctu_cfg/SConscript')
+group = group + SConscript('kiko/SConscript')
+group = group + SConscript('kiss_fft/SConscript')
+group = group + SConscript('share_memory/SConscript')
+group = group + SConscript('inv/SConscript')
+
+Return('group')

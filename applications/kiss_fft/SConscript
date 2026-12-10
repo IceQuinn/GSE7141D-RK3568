@@ -1,0 +1,9 @@
+from building import *
+
+cwd     = GetCurrentDir()
+src     = Glob('*.c') + Glob('*.cpp')
+CPPPATH = [cwd, str(Dir('#'))]
+
+kiss_fft = DefineGroup('kiss_fft', src, depend = [''], CPPPATH = CPPPATH)
+
+Return('kiss_fft')

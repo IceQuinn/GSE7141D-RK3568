@@ -1,0 +1,9 @@
+from building import *
+
+cwd     = GetCurrentDir()
+src     = Glob('*.c') + Glob('*.cpp')
+CPPPATH = [cwd, str(Dir('#'))]
+
+wdt = DefineGroup('wdt', src, depend = [''], CPPPATH = CPPPATH)
+
+Return('wdt')
