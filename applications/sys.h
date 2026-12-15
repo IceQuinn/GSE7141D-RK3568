@@ -27,19 +27,19 @@
 extern uint32_t Power_UP_Time;
 extern uint32_t Power_Down_Time;
 
-///GSE8625-QRËùÓĞ------´Ë×¢ÊÍ±íÃ÷GSE8625-QRºÍGSE8625-DG-A¹¤³ÌµÄ²îÒì
-//ÄÏÍøÊıÑĞÔº°æ±¾£¬Ôö¼ÓÎÂ¶È¼ì²â-ÔÚ¿ªÈë¿ª³ö½çÃæ£¬Ôö¼Ó·Ö±æÂÊÏÔÊ¾240*240
+///GSE8625-QRæ‰€æœ‰------æ­¤æ³¨é‡Šè¡¨æ˜GSE8625-QRå’ŒGSE8625-DG-Aå·¥ç¨‹çš„å·®å¼‚
+//å—ç½‘æ•°ç ”é™¢ç‰ˆæœ¬ï¼Œå¢åŠ æ¸©åº¦æ£€æµ‹-åœ¨å¼€å…¥å¼€å‡ºç•Œé¢ï¼Œå¢åŠ åˆ†è¾¨ç‡æ˜¾ç¤º240*240
 #define GSE8625_NW_SYY
 
-////TODO ::GSE8625-QRÓëGSE8625-DG-B(ÓĞÆÁ)£¬Òı½ÅÂÔÓĞ²îÒì£¬Ê¹ÓÃDGÊ±Çë¶¨Òå¸Ãºê
+////TODO ::GSE8625-QRä¸GSE8625-DG-B(æœ‰å±)ï¼Œå¼•è„šç•¥æœ‰å·®å¼‚ï¼Œä½¿ç”¨DGæ—¶è¯·å®šä¹‰è¯¥å®
 ////#define GSE8625_QR_DG
 //
-//// ¶şÎ¬Âë¶¨Òå
+//// äºŒç»´ç å®šä¹‰
 //#define DEFAULT_QR_VERSION  3
 //#define QR_BITMAP_PIX       (17+DEFAULT_QR_VERSION*4)
 //#define QR_BITMAP_BUFSIZE   ((QR_BITMAP_PIX*QR_BITMAP_PIX+7)/8)
 
-//Êı¾İÀàĞÍ
+//æ•°æ®ç±»å‹
 enum    data_type
 {
     TYPE_I8,
@@ -52,7 +52,7 @@ enum    data_type
     TYPE_NONE,
 };
 
-//¶ÁĞ´È¨ÏŞ
+//è¯»å†™æƒé™
 enum
 {
     _R,
@@ -77,9 +77,9 @@ extern const APP_Version g_show_app_ver;
 
 typedef struct project_date
 {
-    uint16_t hardware_year;     //¹¤³Ì±àÒëÄê·İ
-    uint16_t hardware_mon;      //¹¤³Ì±àÒëÔÂ·İ
-    uint16_t hardware_day;      //¹¤³Ì±àÒëÈÕ·İ
+    uint16_t hardware_year;     //å·¥ç¨‹ç¼–è¯‘å¹´ä»½
+    uint16_t hardware_mon;      //å·¥ç¨‹ç¼–è¯‘æœˆä»½
+    uint16_t hardware_day;      //å·¥ç¨‹ç¼–è¯‘æ—¥ä»½
 }project_date;
 extern project_date hardware_date;
 
@@ -95,23 +95,23 @@ typedef union
     uint16_t check_sta;
     struct
     {
-        uint16_t check_para_sta     :1;     //²ÎÊıĞ£Ñé×´Ì¬
-        uint16_t check_relay_sta    :1;     //¶¨ÖµĞ£Ñé×´Ì¬
+        uint16_t check_para_sta     :1;     //å‚æ•°æ ¡éªŒçŠ¶æ€
+        uint16_t check_relay_sta    :1;     //å®šå€¼æ ¡éªŒçŠ¶æ€
 
-        uint16_t check_cal_sta      :1;     //Ğ£×¼ÏµÊıĞ£Ñé×´Ì¬
-        uint16_t check_energy_sta   :1;     //µçÄÜÁ¿Ğ£Ñé×´Ì¬
-        uint16_t hour_energy_sta    :1;     //Õûµã¶³½áµçÄÜÁ¿Ğ£Ñé×´Ì¬
-        uint16_t daily_energy_sta   :1;     //ÈÕ¶³½áµçÄÜÁ¿Ğ£Ñé×´Ì¬
+        uint16_t check_cal_sta      :1;     //æ ¡å‡†ç³»æ•°æ ¡éªŒçŠ¶æ€
+        uint16_t check_energy_sta   :1;     //ç”µèƒ½é‡æ ¡éªŒçŠ¶æ€
+        uint16_t hour_energy_sta    :1;     //æ•´ç‚¹å†»ç»“ç”µèƒ½é‡æ ¡éªŒçŠ¶æ€
+        uint16_t daily_energy_sta   :1;     //æ—¥å†»ç»“ç”µèƒ½é‡æ ¡éªŒçŠ¶æ€
 
-        uint16_t scap_err           :1;     //³¬¼¶µçÈİ¹ÊÕÏ
+        uint16_t scap_err           :1;     //è¶…çº§ç”µå®¹æ•…éšœ
 
-//        uint16_t check_event_ki_sta :1;     //¿ª¹ØÁ¿±äÎ»ÊÂ¼şĞ£Ñé×´Ì¬
-//        uint16_t check_event_ko_sta :1;     //¿ª¹Ø¶¯×÷ÊÂ¼şĞ£Ñé×´Ì¬
-//        uint16_t check_event_relay_sta :1;  //±£»¤ÊÂ¼şĞ£Ñé×´Ì¬
-//        uint16_t check_event_fault_sta :1;  //¹ÊÕÏÊÂ¼şĞ£Ñé×´Ì¬
-//        uint16_t check_record_sta   :1;     //Â¼²¨Ğ£Ñé×´Ì¬
+//        uint16_t check_event_ki_sta :1;     //å¼€å…³é‡å˜ä½äº‹ä»¶æ ¡éªŒçŠ¶æ€
+//        uint16_t check_event_ko_sta :1;     //å¼€å…³åŠ¨ä½œäº‹ä»¶æ ¡éªŒçŠ¶æ€
+//        uint16_t check_event_relay_sta :1;  //ä¿æŠ¤äº‹ä»¶æ ¡éªŒçŠ¶æ€
+//        uint16_t check_event_fault_sta :1;  //æ•…éšœäº‹ä»¶æ ¡éªŒçŠ¶æ€
+//        uint16_t check_record_sta   :1;     //å½•æ³¢æ ¡éªŒçŠ¶æ€
 
-        uint16_t reserve            :12;    //Ô¤Áô
+        uint16_t reserve            :12;    //é¢„ç•™
     };
 
 
@@ -119,9 +119,9 @@ typedef union
 
 typedef struct
 {
-    uint16_t ver;       // °æ±¾ºÅ
-    uint16_t len;       // ÅäÖÃ³¤¶È£¬´Óugain_a¿ªÊ¼µ½½á¹¹Ìå½áÊø
-    uint16_t crc16b;    // Ğ£ÑéºÍ£¨´ÓµÚÒ»¸ö²ÎÊı¿ªÊ¼¼ÆËã£¬len³¤¶È£©
+    uint16_t ver;       // ç‰ˆæœ¬å·
+    uint16_t len;       // é…ç½®é•¿åº¦ï¼Œä»ugain_aå¼€å§‹åˆ°ç»“æ„ä½“ç»“æŸ
+    uint16_t crc16b;    // æ ¡éªŒå’Œï¼ˆä»ç¬¬ä¸€ä¸ªå‚æ•°å¼€å§‹è®¡ç®—ï¼Œlené•¿åº¦ï¼‰
 }rcd_header;
 
 extern check_save_sta_typedef check_save_sta;
@@ -140,9 +140,9 @@ void show_ctu_msg(void);
 //void set_feature_analysis_stop_flg(uint8_t value);
 
 int32_t SetDataFromAddr(uint8_t DataType, void *PAddr, int32_t val);
-/* ´ÓÖ¸¶¨µØÖ·¶ÁÊı¾İ */
+/* ä»æŒ‡å®šåœ°å€è¯»æ•°æ® */
 int32_t GetDataFromAddr(uint8_t DataType, const uint32_t *PAddr);
-/* ´Ó¸ù¾İÀàĞÍ·µ»Ø¸ÃÀàĞÍ×Ö½ÚÊı */
+/* ä»æ ¹æ®ç±»å‹è¿”å›è¯¥ç±»å‹å­—èŠ‚æ•° */
 int8_t  GetDataByteFromType(uint8_t DataType);
 
 void show_arr(char* name, void* data, int len);

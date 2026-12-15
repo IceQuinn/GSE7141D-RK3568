@@ -11,7 +11,9 @@ struct shm_cfg_str shm_up_cfg[SHARE_MEMORY_UP_SIZE] = {0};
 struct shm_cfg_str shm_down_cfg[SHARE_MEMORY_DOWN_SIZE] = {0};
 
 char *share_memory_cfg[SHARE_MEMORY_UP_SIZE] = {
-    TO_STR(Device_ID),      // 设备ID
+    TO_STR(RTThread_Tick),      // 裸核心跳
+    TO_STR(RTThread_status),    // 系统运行状态
+    TO_STR(RTThread_Ver),       // 裸核软件版本
     TO_STR(All_Power_Pa),   // A相全波有功功率
     TO_STR(All_Power_Pb),   // B相全波有功功率
     TO_STR(All_Power_Pc),   // C相全波有功功率
@@ -528,18 +530,18 @@ char *share_memory_cfg[SHARE_MEMORY_UP_SIZE] = {
 };
 
 char *share_memory_down_cfg[SHARE_MEMORY_DOWN_SIZE] = {
-    TO_STR(INV_PWR_CTRL01),        // 逆变器控制01
-    TO_STR(INV_PWR_CTRL02),        // 逆变器控制02
-    TO_STR(INV_PWR_CTRL03),        // 逆变器控制03
-    TO_STR(INV_PWR_CTRL04),        // 逆变器控制04
-    TO_STR(INV_PWR_CTRL05),        // 逆变器控制05
-    TO_STR(INV_PWR_CTRL06),        // 逆变器控制06
-    TO_STR(INV_PWR_CTRL07),        // 逆变器控制07
-    TO_STR(INV_PWR_CTRL08),        // 逆变器控制08
-    TO_STR(INV_PWR_CTRL09),        // 逆变器控制09
-    TO_STR(INV_PWR_CTRL10),        // 逆变器控制10
-    TO_STR(INV_PWR_CTRL11),        // 逆变器控制11
-    TO_STR(INV_PWR_CTRL12),        // 逆变器控制12
+    TO_STR(INV_PWR_CTRL01),        // 逆变器功率控制01
+    TO_STR(INV_PWR_CTRL02),        // 逆变器功率控制02
+    TO_STR(INV_PWR_CTRL03),        // 逆变器功率控制03
+    TO_STR(INV_PWR_CTRL04),        // 逆变器功率控制04
+    TO_STR(INV_PWR_CTRL05),        // 逆变器功率控制05
+    TO_STR(INV_PWR_CTRL06),        // 逆变器功率控制06
+    TO_STR(INV_PWR_CTRL07),        // 逆变器功率控制07
+    TO_STR(INV_PWR_CTRL08),        // 逆变器功率控制08
+    TO_STR(INV_PWR_CTRL09),        // 逆变器功率控制09
+    TO_STR(INV_PWR_CTRL10),        // 逆变器功率控制10
+    TO_STR(INV_PWR_CTRL11),        // 逆变器功率控制11
+    TO_STR(INV_PWR_CTRL12),        // 逆变器功率控制12
 
     TO_STR(CTRL_POINT01),        // 控制点01
     TO_STR(CTRL_POINT02),        // 控制点02

@@ -164,7 +164,9 @@ struct Meas_Val_Str {
 
 struct Meas_Float_Val_Str {
     // 计量芯片提供数据段1
-    float Device_ID;      // Device_ID 读出为 0x7232A0
+    float RTThread_Tick;      // 裸核心跳数
+    float RTThread_status;    // 系统运行状态
+    float RTThread_Ver;       // 裸核软件版本
     float All_Power_Pa;   // A 相全波有功功率 Q1.31
     float All_Power_Pb;
     float All_Power_Pc;

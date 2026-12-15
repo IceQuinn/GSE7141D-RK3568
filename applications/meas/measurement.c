@@ -27,114 +27,114 @@ void HT7032L_Drv_Init(void)
     HT7032L_Init();
 }
 
-// Õı³£ÔËĞĞÊ±³õÊ¼»¯µ÷ÓÃstep1
-// Ğ£×¼³õÊ¼»¯Ê±µ÷ÓÃ
+// æ­£å¸¸è¿è¡Œæ—¶åˆå§‹åŒ–è°ƒç”¨step1
+// æ ¡å‡†åˆå§‹åŒ–æ—¶è°ƒç”¨
 void HT7032L_Calibration_Cfg_Init(void)
 {
-    //ADDR = 0x423, Èí¼ş¸´Î»¼Ä´æÆ÷
+    //ADDR = 0x423, è½¯ä»¶å¤ä½å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_SRSTREG, 0xA5);
     rt_thread_mdelay(40);
 
-    // ADDR = 0x422, Ğ´Ê¹ÄÜ¼Ä´æÆ÷
+    // ADDR = 0x422, å†™ä½¿èƒ½å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_EMUWPREG, 0xA99A);
 
-    //ADDR = 0x424, Êı¾İÍ¨µÀÑ¡Ôñ¼Ä´æÆ÷
+    //ADDR = 0x424, æ•°æ®é€šé“é€‰æ‹©å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_SPICfg, SPI_CFG.val);
 
-    //ADDR = 0x3E0, ADCÅäÖÃ¼Ä´æÆ÷
+    //ADDR = 0x3E0, ADCé…ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_PGACON, PGACON.val);
 
-    //ADDR = 0x3E1, ADCÅäÖÃ¼Ä´æÆ÷
+    //ADDR = 0x3E1, ADCé…ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_ADCCFG, ADCCFG.val);
 
-    // ADDR = 0x3E2, ADCÏà¹Ø¹¦ÄÜ¿ª¹Ø¼Ä´æÆ÷
+    // ADDR = 0x3E2, ADCç›¸å…³åŠŸèƒ½å¼€å…³å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_ADCCON, ADCCON.val);
-    // ADDR = 0x3E3, EMUÅäÖÃ¼Ä´æÆ÷
+    // ADDR = 0x3E3, EMUé…ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_EMUCFG, EMUCFG.val);
 
-    // ADDR = 0x3E4, RosiÓë³£ÊıµçÑ¹¼Ä´æÆ÷
+    // ADDR = 0x3E4, Rosiä¸å¸¸æ•°ç”µå‹å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_FilterCon, FilterCon.val);
 
-    // ADDR = 0x3E5, ³£¹æÂË²¨Æ÷ÏµÊıÅäÖÃ
+    // ADDR = 0x3E5, å¸¸è§„æ»¤æ³¢å™¨ç³»æ•°é…ç½®
     HT7032L_32Bit_Write(w_FilterCFG, FilterCFG_UNION.val);
 
-    // ADDR = 0x3E6, Æğ¶¯Ç±¶¯ÅäÖÃ
+    // ADDR = 0x3E6, èµ·åŠ¨æ½œåŠ¨é…ç½®
     HT7032L_32Bit_Write(w_StartCFG, StartCFG.val);
 }
 
-// Õı³£ÔËĞĞÊ±³õÊ¼»¯µ÷ÓÃ step2
+// æ­£å¸¸è¿è¡Œæ—¶åˆå§‹åŒ–è°ƒç”¨ step2
 void HT7032L_Func_Cfg_Init(void)
 {
-    // Ğ³²¨Ïà¹Ø
-    // ADDR = 0x3E7, »ù²¨Ğ³²¨¹¦ÄÜÅäÖÃ¼Ä´æÆ÷
+    // è°æ³¢ç›¸å…³
+    // ADDR = 0x3E7, åŸºæ³¢è°æ³¢åŠŸèƒ½é…ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_MULCfg, MULCFG.val);
 
-    // ADDR = 0x422, Ğ´Ê¹ÄÜ¼Ä´æÆ÷--´ò¿ªÂË²¨Æ÷Ğ´±£»¤
+    // ADDR = 0x422, å†™ä½¿èƒ½å¯„å­˜å™¨--æ‰“å¼€æ»¤æ³¢å™¨å†™ä¿æŠ¤
     HT7032L_32Bit_Write(w_EMUWPREG, 0xA5BC);
 
-   // ADDR = 0x605, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 1
+   // ADDR = 0x605, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 1
    HT7032L_32Bit_Write(w_MultiFilter_1, 0x1B3085);
-   // ADDR = 0x606, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 2
+   // ADDR = 0x606, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 2
    HT7032L_32Bit_Write(w_MultiFilter_2, 0xE4D71A);
-   // ADDR = 0x607, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 3
+   // ADDR = 0x607, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 3
    HT7032L_32Bit_Write(w_MultiFilter_3, 0x1B3085);
-   // ADDR = 0x608, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 4
+   // ADDR = 0x608, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 4
    HT7032L_32Bit_Write(w_MultiFilter_4, 0x8095E2);
-   // ADDR = 0x609, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 5
+   // ADDR = 0x609, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 5
    HT7032L_32Bit_Write(w_MultiFilter_5, 0x7EfEA0);
-   // ADDR = 0x60A, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 6
+   // ADDR = 0x60A, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 6
    HT7032L_32Bit_Write(w_MultiFilter_6, 0x1B3085);
-   // ADDR = 0x60B, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 7
+   // ADDR = 0x60B, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 7
    HT7032L_32Bit_Write(w_MultiFilter_7, 0xE4DC39);
-   // ADDR = 0x60C, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 8
+   // ADDR = 0x60C, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 8
    HT7032L_32Bit_Write(w_MultiFilter_8, 0x1B3085);
-   // ADDR = 0x60D, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 9
+   // ADDR = 0x60D, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 9
    HT7032L_32Bit_Write(w_MultiFilter_9, 0x81F673);
-   // ADDR = 0x60E, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 10
+   // ADDR = 0x60E, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 10
    HT7032L_32Bit_Write(w_MultiFilter_10, 0x7C3BD4);
-   // ADDR = 0x60F, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 11
+   // ADDR = 0x60F, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 11
    HT7032L_32Bit_Write(w_MultiFilter_11, 0x1B2EC1);
-   // ADDR = 0x610, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 12
+   // ADDR = 0x610, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 12
    HT7032L_32Bit_Write(w_MultiFilter_12, 0xE5257C);
-   // ADDR = 0x611, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 13
+   // ADDR = 0x611, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 13
    HT7032L_32Bit_Write(w_MultiFilter_13, 0x1B2EC1);
-   // ADDR = 0x612, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 14
+   // ADDR = 0x612, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 14
    HT7032L_32Bit_Write(w_MultiFilter_14, 0x83E3CE);
-   // ADDR = 0x613, »ù²¨ÂË²¨Æ÷--¶à¹¦ÄÜÂË²¨Æ÷ÏµÊı 15
+   // ADDR = 0x613, åŸºæ³¢æ»¤æ³¢å™¨--å¤šåŠŸèƒ½æ»¤æ³¢å™¨ç³»æ•° 15
    HT7032L_32Bit_Write(w_MultiFilter_15, 0x785E4E);
 
-   // ADDR = 0x422, Ğ´Ê¹ÄÜ¼Ä´æÆ÷
+   // ADDR = 0x422, å†™ä½¿èƒ½å¯„å­˜å™¨
    HT7032L_32Bit_Write(w_EMUWPREG, 0xA99A);
 
 
-    // ADDR = 0x3F9, ÄÜÁ¿¿ØÖÆ¼Ä´æÆ÷
+    // ADDR = 0x3F9, èƒ½é‡æ§åˆ¶å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_EnergyCon, EnergyCon.val);
 
-    // ADDR = 0x3FB, ¹¦ÂÊÑ¡ÔñÄ£Ê½¼Ä´æÆ÷
+    // ADDR = 0x3FB, åŠŸç‡é€‰æ‹©æ¨¡å¼å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_PowerModeCFG, PowerModeCFG.val);
 
-    // ADDR = 0x3D7, AVGÆ½¾ùÄ£¿é
+    // ADDR = 0x3D7, AVGå¹³å‡æ¨¡å—
     HT7032L_32Bit_Write(w_AVG_Energy, AVG_Energy.val);
-    // ADDR = 0x3D8, AVGÆ½¾ùÄ£¿é
+    // ADDR = 0x3D8, AVGå¹³å‡æ¨¡å—
     HT7032L_32Bit_Write(w_AVG_PowerREG, AVG_PowerREG.val);
-    // ADDR = 0x3D9, AVGÆ½¾ùÄ£¿é
+    // ADDR = 0x3D9, AVGå¹³å‡æ¨¡å—
     HT7032L_32Bit_Write(w_AVG_RMS, AVG_PowerRMS.val);
-    // ADDR = 0x3DA, AVGÆ½¾ùÄ£¿é
+    // ADDR = 0x3DA, AVGå¹³å‡æ¨¡å—
     HT7032L_32Bit_Write(w_AVG_RMST, AVG_RMST.val);
 
-    // ADDR = 0x3F8, Âö³åÊä³ö¿ª¹Ø
+    // ADDR = 0x3F8, è„‰å†²è¾“å‡ºå¼€å…³
     HT7032L_32Bit_Write(w_CFxRun, CFxRun.val);
 
-    // ADDR = 0x480, EMU ÖĞ¶ÏÊ¹ÄÜ¼Ä´æÆ÷ 1
+    // ADDR = 0x480, EMU ä¸­æ–­ä½¿èƒ½å¯„å­˜å™¨ 1
     HT7032L_32Bit_Write(w_EMUIE1, EMUIE1.val);
 
-    // ADDR = 0x481, EMU ÖĞ¶ÏÊ¹ÄÜ¼Ä´æÆ÷ 2
+    // ADDR = 0x481, EMU ä¸­æ–­ä½¿èƒ½å¯„å­˜å™¨ 2
     HT7032L_32Bit_Write(w_EMUIE2, EMUIE2.val);
 
-    // ADDR = 0x482, EMU ÖĞ¶ÏÊ¹ÄÜ¼Ä´æÆ÷ 3
+    // ADDR = 0x482, EMU ä¸­æ–­ä½¿èƒ½å¯„å­˜å™¨ 3
     HT7032L_32Bit_Write(w_EMUIE3, EMUIE3.val);
 
-    // ADDR = 0x580, Êı¾İÍ¨µÀÑ¡Ôñ¼Ä´æÆ÷
+    // ADDR = 0x580, æ•°æ®é€šé“é€‰æ‹©å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_DataChnCFG, DataChnCFG.val);
 
     rt_kprintf("Device_ID = %08x\n", HT7032L_32Bit_Read_Once(r_Device_ID));
@@ -142,32 +142,32 @@ void HT7032L_Func_Cfg_Init(void)
 
 void HT7032L_Sample_Cfg_Init(void)
 {
-    // ¹¤ÆµÍ¬²½ÏµÍ³
-    // ADDR = 0x500, ¹¤ÆµÍ¬²½ÏµÍ³ÅäÖÃ¼Ä´æÆ÷
+    // å·¥é¢‘åŒæ­¥ç³»ç»Ÿ
+    // ADDR = 0x500, å·¥é¢‘åŒæ­¥ç³»ç»Ÿé…ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_PLL_CTRL, PLL_CTRL.val);
-    // ADDR = 0x501, ÄÚ²¿Ëã·¨ÍÆ¼öÉèÖÃ
+    // ADDR = 0x501, å†…éƒ¨ç®—æ³•æ¨èè®¾ç½®
     HT7032L_32Bit_Write(w_PLL_Gain, 0x0E000A00);
-    // ADDR = 0x505, ÄÚ²¿Ëã·¨ÍÆ¼öÉèÖÃ
+    // ADDR = 0x505, å†…éƒ¨ç®—æ³•æ¨èè®¾ç½®
     HT7032L_32Bit_Write(w_LOCK_THO, 0x00000FA0);
-    // ADDR = 0x506, ÄÚ²¿Ëã·¨ÍÆ¼öÉèÖÃ
+    // ADDR = 0x506, å†…éƒ¨ç®—æ³•æ¨èè®¾ç½®
     HT7032L_32Bit_Write(w_AMP_THO, 0x00000064);
-    // ADDR = 0x507, ÄÚ²¿Ëã·¨ÍÆ¼öÉèÖÃ
+    // ADDR = 0x507, å†…éƒ¨ç®—æ³•æ¨èè®¾ç½®
     HT7032L_32Bit_Write(w_TED_RSA, 0x00000000);
-    // ADDR = 0x540, LTVÄ£¿éÅäÖÃ¼Ä´æÆ÷
+    // ADDR = 0x540, LTVæ¨¡å—é…ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_LTV_CFG, LTV_CFG.val);
     rt_thread_mdelay(1000);
 
-    /// Í¨ÓÃ»º´æÏà¹Ø
-    // ADDR = 0x591, Í¨ÓÃBufferÆğÊ¼µØÖ·ºÍ³¤¶ÈÉèÖÃ¼Ä´æÆ÷
+    /// é€šç”¨ç¼“å­˜ç›¸å…³
+    // ADDR = 0x591, é€šç”¨Bufferèµ·å§‹åœ°å€å’Œé•¿åº¦è®¾ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_ComBuffer_AddrLen, ComBuffer_AddrLen.val);
-    // ADDR = 0x592, Í¨ÓÃBufferÎ´¶ÁÊı¾İãĞÖµÓë»º´æÔ¤Áô³¤¶ÈÉèÖÃ¼Ä´æÆ÷
+    // ADDR = 0x592, é€šç”¨Bufferæœªè¯»æ•°æ®é˜ˆå€¼ä¸ç¼“å­˜é¢„ç•™é•¿åº¦è®¾ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_UnRLVL_NullNumCom, ComBuffer_UnRLVL_NullNum.val);
-    // ADDR = 0x590, Í¨ÓÃBufferÅäÖÃ¼Ä´æÆ÷
+    // ADDR = 0x590, é€šç”¨Bufferé…ç½®å¯„å­˜å™¨
     HT7032L_32Bit_Write(w_ComBuff_CFG, ComBufferCFG.val);
 }
 
 
-// Ğ£×¼ÏµÊı
+// æ ¡å‡†ç³»æ•°
 int32_t Meas_Cfg_Reset(void)
 {
     Meas_Cfg.Gain_Ux[ENUM_UA] = -80;
@@ -199,9 +199,9 @@ int32_t Meas_Cfg_Reset(void)
     Meas_Cfg.ALL_GPQSx[ENUM_PHASE_B] = 1618;
     Meas_Cfg.ALL_GPQSx[ENUM_PHASE_C] = 1629;
 
-    Meas_Cfg.Cal_YIa            = -3;   //UaIaÏà½ÇĞ£×¼ÏµÊı
-    Meas_Cfg.Cal_YIb            = -3;   //UbIbÏà½ÇĞ£×¼ÏµÊı
-    Meas_Cfg.Cal_YIc            = -3;    //UcIcÏà½ÇĞ£×¼ÏµÊı
+    Meas_Cfg.Cal_YIa            = -3;   //UaIaç›¸è§’æ ¡å‡†ç³»æ•°
+    Meas_Cfg.Cal_YIb            = -3;   //UbIbç›¸è§’æ ¡å‡†ç³»æ•°
+    Meas_Cfg.Cal_YIc            = -3;    //UcIcç›¸è§’æ ¡å‡†ç³»æ•°
 
     return RT_EOK;
 }
@@ -210,41 +210,41 @@ void HT7032L_show_CF(void)
 {
     char buffer[200];
 
-    // µçÑ¹Ğ£×¼ÏµÊı
+    // ç”µå‹æ ¡å‡†ç³»æ•°
     snprintf(buffer, sizeof(buffer), "Gain_Ua: %d Gain_Ub: %d Gain_Uc: %d", 
         Meas_Cfg.Gain_Ux[ENUM_UA], Meas_Cfg.Gain_Ux[ENUM_UB], Meas_Cfg.Gain_Ux[ENUM_UC]);
     rt_kprintf("%s\n", buffer);
-    // µçÁ÷Ğ£×¼ÏµÊı
+    // ç”µæµæ ¡å‡†ç³»æ•°
     snprintf(buffer, sizeof(buffer), "Gain_Ia: %d Gain_Ib: %d Gain_Ic: %d Gain_Iin: %d", 
         Meas_Cfg.Gain_Ix[ENUM_IA], Meas_Cfg.Gain_Ix[ENUM_IB], Meas_Cfg.Gain_Ix[ENUM_IC], Meas_Cfg.Gain_Ix[ENUM_IN]);
     rt_kprintf("%s\n", buffer);
-    // µçÑ¹×ª»»ÏµÊı
+    // ç”µå‹è½¬æ¢ç³»æ•°
     snprintf(buffer, sizeof(buffer), "Trans_Ua: %.15f Trans_Ub: %.15f Trans_Uc: %.15f", 
         Meas_Cfg.Trans_Ux[ENUM_UA], Meas_Cfg.Trans_Ux[ENUM_UB], Meas_Cfg.Trans_Ux[ENUM_UC]);
     rt_kprintf("%s\n", buffer);
-    // µçÁ÷×ª»»ÏµÊı
+    // ç”µæµè½¬æ¢ç³»æ•°
     snprintf(buffer, sizeof(buffer), "Trans_Ia: %.15f Trans_Ib: %.15f Trans_Ic: %.15f", 
         Meas_Cfg.Trans_Ix[ENUM_IA], Meas_Cfg.Trans_Ix[ENUM_IB], Meas_Cfg.Trans_Ix[ENUM_IC]);
     rt_kprintf("%s\n", buffer);
-    // ¹¦ÂÊ×ª»»ÏµÊı
+    // åŠŸç‡è½¬æ¢ç³»æ•°
     snprintf(buffer, sizeof(buffer), "Kpower: %.20f", Meas_Cfg.Kpower);
     rt_kprintf("%s\n", buffer);  
     
-    // ¶¯²¨/»ù²¨µçÄÜÏµÊı
+    // åŠ¨æ³¢/åŸºæ³¢ç”µèƒ½ç³»æ•°
     snprintf(buffer, sizeof(buffer), "HFConst: %ld", Meas_Cfg.HFConstAF);
     rt_kprintf("%s\n", buffer);
     
-    // ABCÈıÏàÏàÏàÎ»Ğ£ÕıÏµÊı
+    // ABCä¸‰ç›¸ç›¸ç›¸ä½æ ¡æ­£ç³»æ•°
     snprintf(buffer, sizeof(buffer), "ALL_Gphs_A: %d ALL_Gphs_B: %d ALL_Gphs_C: %d", 
         Meas_Cfg.ALL_Gphs[ENUM_PHASE_A], Meas_Cfg.ALL_Gphs[ENUM_PHASE_B], Meas_Cfg.ALL_Gphs[ENUM_PHASE_C]);
     rt_kprintf("%s\n", buffer);
 
-    // ABCÈıÏàÏà¹¦ÂÊÔöÒæÏµÊı
+    // ABCä¸‰ç›¸ç›¸åŠŸç‡å¢ç›Šç³»æ•°
     snprintf(buffer, sizeof(buffer), "ALL_Gph_A: %d ALL_Gph_B: %d ALL_Gph_C: %d", 
         Meas_Cfg.ALL_GPQSx[ENUM_PHASE_A], Meas_Cfg.ALL_GPQSx[ENUM_PHASE_B], Meas_Cfg.ALL_GPQSx[ENUM_PHASE_C]);
     rt_kprintf("%s\n", buffer);
 
-    // ABCÈıÏàÏà¹¦ÂÊÒæÏµÊı
+    // ABCä¸‰ç›¸ç›¸åŠŸç‡ç›Šç³»æ•°
     snprintf(buffer, sizeof(buffer), "Cal_YIa: %d Cal_YIb: %d Cal_YIc: %d", 
         Meas_Cfg.Cal_YIa, Meas_Cfg.Cal_YIb, Meas_Cfg.Cal_YIc);
     rt_kprintf("%s\n", buffer);
@@ -284,9 +284,9 @@ int32_t Meas_Cfg_Save(void)
     setting_Ptr[CAIL_ALL_GPQSx_B].tSetAct.dwVal = Meas_Cfg.ALL_GPQSx[ENUM_PHASE_B];
     setting_Ptr[CAIL_ALL_GPQSx_C].tSetAct.dwVal = Meas_Cfg.ALL_GPQSx[ENUM_PHASE_C];
 
-    setting_Ptr[CAIL_Cal_YIa].tSetAct.dwVal = Meas_Cfg.Cal_YIa;   //UaIaÏà½ÇĞ£×¼ÏµÊı
-    setting_Ptr[CAIL_Cal_YIb].tSetAct.dwVal = Meas_Cfg.Cal_YIb;   //UbIbÏà½ÇĞ£×¼ÏµÊı
-    setting_Ptr[CAIL_Cal_YIc].tSetAct.dwVal = Meas_Cfg.Cal_YIc;    //UcÏà½ÇĞ£×¼ÏµÊı
+    setting_Ptr[CAIL_Cal_YIa].tSetAct.dwVal = Meas_Cfg.Cal_YIa;   //UaIaç›¸è§’æ ¡å‡†ç³»æ•°
+    setting_Ptr[CAIL_Cal_YIb].tSetAct.dwVal = Meas_Cfg.Cal_YIb;   //UbIbç›¸è§’æ ¡å‡†ç³»æ•°
+    setting_Ptr[CAIL_Cal_YIc].tSetAct.dwVal = Meas_Cfg.Cal_YIc;    //Ucç›¸è§’æ ¡å‡†ç³»æ•°
 
     get_8600_data_frame()->shm_init_set_flg = 1;
     // AB_save(flash_write, FLASH_MEAS_CFG_A_ADDR, FLASH_MEAS_CFG_B_ADDR, &Meas_Cfg, MEAS_CFG_VER, sizeof(Meas_Cfg), "Flash Meas_Cfg");
@@ -335,9 +335,9 @@ int32_t Meas_Cfg_Init(void)
     Meas_Cfg.ALL_GPQSx[ENUM_PHASE_B] = setting_Ptr[CAIL_ALL_GPQSx_B].tSetAct.dwVal;
     Meas_Cfg.ALL_GPQSx[ENUM_PHASE_C] = setting_Ptr[CAIL_ALL_GPQSx_C].tSetAct.dwVal;
 
-    Meas_Cfg.Cal_YIa            = setting_Ptr[CAIL_Cal_YIa].tSetAct.dwVal;   //UaIaÏà½ÇĞ£×¼ÏµÊı
-    Meas_Cfg.Cal_YIb            = setting_Ptr[CAIL_Cal_YIb].tSetAct.dwVal;   //UbIbÏà½ÇĞ£×¼ÏµÊı
-    Meas_Cfg.Cal_YIc            = setting_Ptr[CAIL_Cal_YIc].tSetAct.dwVal;    //UcÏà½ÇĞ£×¼ÏµÊı    
+    Meas_Cfg.Cal_YIa            = setting_Ptr[CAIL_Cal_YIa].tSetAct.dwVal;   //UaIaç›¸è§’æ ¡å‡†ç³»æ•°
+    Meas_Cfg.Cal_YIb            = setting_Ptr[CAIL_Cal_YIb].tSetAct.dwVal;   //UbIbç›¸è§’æ ¡å‡†ç³»æ•°
+    Meas_Cfg.Cal_YIc            = setting_Ptr[CAIL_Cal_YIc].tSetAct.dwVal;    //Ucç›¸è§’æ ¡å‡†ç³»æ•°    
 
 
 #if 0
@@ -354,7 +354,7 @@ int32_t Meas_Cfg_Init(void)
     {
         check_save_sta.check_cal_sta = 1;
         Send_Event_To_Cache(ETP_CAL_PARA_CHECK_ERROR, EVT_SET, RT_NULL);
-        // »Ö¸´Ä¬ÈÏµ«²»±£´æ
+        // æ¢å¤é»˜è®¤ä½†ä¸ä¿å­˜
         Meas_Cfg_Reset();
         return 1;
     }
@@ -371,7 +371,7 @@ void HT7032L_Err_timeout(void *parameter)
 }
 
 
-/* ÊÂ¼ş¿ØÖÆ¿é */
+/* äº‹ä»¶æ§åˆ¶å— */
 static struct rt_event meas_event;
 rt_uint32_t meas_e_flg;
 #define MEAS_FLG_COMBUFFER_READ_0 (1 << 0)
@@ -399,7 +399,7 @@ void HT7032L_Irq_Callback(void *args)
 
 
 
-// ¹²ÏíÄÚ´æÊı¾İ
+// å…±äº«å†…å­˜æ•°æ®
 struct HT7032L_Share_Mem_Str
 {
     uint32_t g_sample_idx;
@@ -407,18 +407,18 @@ struct HT7032L_Share_Mem_Str
 };
 
 
-int32_t HT7032L_ComBuffer[32][7];   // °ë²¨»º´æ
+int32_t HT7032L_ComBuffer[32][7];   // åŠæ³¢ç¼“å­˜
 uint16_t g_start_sample_idx = 0;
 void ComBuffer_To_sampleBuf(void)
 {
     // Record_DO_Loop();
 
-    for (uint16_t i = 0; i < 32; i++)   // ±éÀúĞĞ
+    for (uint16_t i = 0; i < 32; i++)   // éå†è¡Œ
     {
-        for (uint16_t j = 0; j < 7; j++) // ±éÀúÁĞ
+        for (uint16_t j = 0; j < 7; j++) // éå†åˆ—
         {
              g_sample_buf[j][g_sample_idx] = ((HT7032L_ComBuffer[i][j] << 8) >> 10);
-             g_sample_buf[j][g_sample_idx + SAMPLE_BUFF_SIMPLE_LEN] = g_sample_buf[j][g_sample_idx];    // Ë«±¶»º³åÇø
+             g_sample_buf[j][g_sample_idx + SAMPLE_BUFF_SIMPLE_LEN] = g_sample_buf[j][g_sample_idx];    // åŒå€ç¼“å†²åŒº
         }
         g_sample_idx = (g_sample_idx + 1) % SAMPLE_BUFF_SIMPLE_LEN;
     }
@@ -426,16 +426,16 @@ void ComBuffer_To_sampleBuf(void)
     // p_share_mem->g_sample_idx = g_sample_idx;
     // rt_memcpy(p_share_mem->g_sample_buf, g_sample_buf, sizeof(g_sample_buf));
 
-    if(g_start_sample_idx < 4)  // ¼ÆËã4´Î£¬²úÉúÕûÖÜ²¨*2¸öµã
+    if(g_start_sample_idx < 4)  // è®¡ç®—4æ¬¡ï¼Œäº§ç”Ÿæ•´å‘¨æ³¢*2ä¸ªç‚¹
     {
        g_start_sample_idx++;
        return ;
     }
-    //TODO ½øĞĞ¸µÀïÒ¶¼ÆËã
+    //TODO è¿›è¡Œå‚…é‡Œå¶è®¡ç®—
     extern void Harm_Sample_calc(void);
-    Harm_Sample_calc(); // 64µã 3.6ms×óÓÒ
+    Harm_Sample_calc(); // 64ç‚¹ 3.6mså·¦å³
 
-    // ÅĞ¶ÏÆµÂÊÓĞĞ§ĞÔ
+    // åˆ¤æ–­é¢‘ç‡æœ‰æ•ˆæ€§
     union SignalStatus_UNION SignalStatus;
     SignalStatus.val = HT7032L_Reg[r_SignalStatus];
 
@@ -452,7 +452,7 @@ void ComBuffer_To_sampleBuf(void)
 
     
 
-    //TODO Í¨Öª±£»¤ÒµÎñ
+    //TODO é€šçŸ¥ä¿æŠ¤ä¸šåŠ¡
     // do_relay(Freq);
 }
 
@@ -464,25 +464,25 @@ struct HW_Tick_Str HW_Tick_Meas_Read = {
 };
 
 
-uint32_t Meas_Read_Cnt = 0; // 10msÀÛ¼ÓÒ»´Î
+uint32_t Meas_Read_Cnt = 0; // 10msç´¯åŠ ä¸€æ¬¡
 void Meas_Read(void)
 {
     hardware_tick_start(&HW_Tick_Meas_Read);
 
     if(0 == SPI_CFG.FiX_ON){
-        SPI_CFG.FiX_ON = 1; // ĞŞ¸ÄÎª¶ÁÈ¡¹Ì¶¨µØÖ·
+        SPI_CFG.FiX_ON = 1; // ä¿®æ”¹ä¸ºè¯»å–å›ºå®šåœ°å€
         HT7032L_32Bit_Write(w_SPICfg, SPI_CFG.val);
     }
-    HT7032L_32Bit_Read_EX(r_ComBuffer, HT7032L_ComBuffer, 224);     // ¶ÁÈ¡126¸öÊı¾İÒª940us×óÓÒ
-    HT7032L_Reg[r_SignalStatus] = HT7032L_32Bit_Read_Once(r_SignalStatus);             // ×´Ì¬¼Ä´æÆ÷
-    HT7032L_Reg[r_FreqUa] = HT7032L_32Bit_Read_Once(r_FreqUa);             // AÏàµçÑ¹ÆµÂÊ
-    HT7032L_Reg[r_FreqUb] = HT7032L_32Bit_Read_Once(r_FreqUb);             // BÏàµçÑ¹ÆµÂÊ
-    HT7032L_Reg[r_FreqUc] = HT7032L_32Bit_Read_Once(r_FreqUc);             // CÏàµçÑ¹ÆµÂÊ
+    HT7032L_32Bit_Read_EX(r_ComBuffer, HT7032L_ComBuffer, 224);     // è¯»å–126ä¸ªæ•°æ®è¦940uså·¦å³
+    HT7032L_Reg[r_SignalStatus] = HT7032L_32Bit_Read_Once(r_SignalStatus);             // çŠ¶æ€å¯„å­˜å™¨
+    HT7032L_Reg[r_FreqUa] = HT7032L_32Bit_Read_Once(r_FreqUa);             // Aç›¸ç”µå‹é¢‘ç‡
+    HT7032L_Reg[r_FreqUb] = HT7032L_32Bit_Read_Once(r_FreqUb);             // Bç›¸ç”µå‹é¢‘ç‡
+    HT7032L_Reg[r_FreqUc] = HT7032L_32Bit_Read_Once(r_FreqUc);             // Cç›¸ç”µå‹é¢‘ç‡
 
     union EMUIF3_UNION EMUIF3;
     EMUIF3.val = HT7032L_32Bit_Read_Once(w_EMUIF3);
     if(1 == EMUIF3.ComBuf_FullIF){
-        // ADDR = 0x590, Í¨ÓÃBufferÅäÖÃ¼Ä´æÆ÷
+        // ADDR = 0x590, é€šç”¨Bufferé…ç½®å¯„å­˜å™¨
         ComBufferCFG.ComBuff_EN = 0;
         HT7032L_32Bit_Write(w_ComBuff_CFG, ComBufferCFG.val);
         ComBufferCFG.ComBuff_EN = 1;
@@ -490,47 +490,47 @@ void Meas_Read(void)
     }
 
     ComBuffer_To_sampleBuf();
-//-----------------------------------------------------------------------------·ÖÅú¶ÁÈ¡Êı¾İ
-    // ·ÖÅú250ms¶ÁÈ¡Ò»´ÎÊı¾İ
+//-----------------------------------------------------------------------------åˆ†æ‰¹è¯»å–æ•°æ®
+    // åˆ†æ‰¹250msè¯»å–ä¸€æ¬¡æ•°æ®
     if(0 == Meas_Read_Cnt%25){
-        //ADDR = 0x424, SPIÅäÖÃ¼Ä´æÆ÷
+        //ADDR = 0x424, SPIé…ç½®å¯„å­˜å™¨
         if(1 == SPI_CFG.FiX_ON){
-            SPI_CFG.FiX_ON = 0; // ĞŞ¸ÄÎª¶ÁÈ¡Á¬ĞøµØÖ·
+            SPI_CFG.FiX_ON = 0; // ä¿®æ”¹ä¸ºè¯»å–è¿ç»­åœ°å€
             HT7032L_32Bit_Write(w_SPICfg, SPI_CFG.val);
         }
-        HT7032L_32Bit_Read_EX(r_Device_ID, &HT7032L_Reg[r_Device_ID], 42);     // ¶ÁÈ¡126¸öÊı¾İÒª360us×óÓÒ
+        HT7032L_32Bit_Read_EX(r_Device_ID, &HT7032L_Reg[r_Device_ID], 42);     // è¯»å–126ä¸ªæ•°æ®è¦360uså·¦å³
         HT7032L_32Bit_Read_EX(r_Fund_RMS_Ua, &HT7032L_Reg[r_Fund_RMS_Ua], 7);
-        HT7032L_Reg[r_REV_Power] = HT7032L_32Bit_Read_Once(r_REV_Power);    //¹¦ÂÊ·½Ïò¼Ä´æÆ÷ REV_Power£¬×¢ÒâºÍµçÄÜ·½Ïò¼Ä´æÆ÷×öÇø·Ö¡£
-        HT7032L_Reg[r_P90_Power] = HT7032L_32Bit_Read_Once(r_P90_Power);    //P90_Power Ö¸Ê¾µ±Ç°ÓĞ¹¦/ÎŞ¹¦µÄ¹¦ÂÊÒòÊıÌ«Ğ¡£¬»òÕßËµÌ«¿¿½ü 90 ¶È¡£
+        HT7032L_Reg[r_REV_Power] = HT7032L_32Bit_Read_Once(r_REV_Power);    //åŠŸç‡æ–¹å‘å¯„å­˜å™¨ REV_Powerï¼Œæ³¨æ„å’Œç”µèƒ½æ–¹å‘å¯„å­˜å™¨åšåŒºåˆ†ã€‚
+        HT7032L_Reg[r_P90_Power] = HT7032L_32Bit_Read_Once(r_P90_Power);    //P90_Power æŒ‡ç¤ºå½“å‰æœ‰åŠŸ/æ— åŠŸçš„åŠŸç‡å› æ•°å¤ªå°ï¼Œæˆ–è€…è¯´å¤ªé è¿‘ 90 åº¦ã€‚
 
 
         send_meas_deal_evt();
     }
-    else if(12 == Meas_Read_Cnt%25){   // 240ms¶ÁÈ¡Ò»´Î
-        HT7032L_Reg[r_All_EnergyPos_Pa]  = HT7032L_24Bit_Read_Once(r_All_EnergyPos_Pa);  // A ÏàÈ«²¨ÕıÏòÓĞ¹¦µçÄÜ
-        HT7032L_Reg[r_All_EnergyPos_Pb]  = HT7032L_24Bit_Read_Once(r_All_EnergyPos_Pb);  // B ÏàÈ«²¨ÕıÏòÓĞ¹¦µçÄÜ
-        HT7032L_Reg[r_All_EnergyPos_Pc]  = HT7032L_24Bit_Read_Once(r_All_EnergyPos_Pc);  // C ÏàÈ«²¨ÕıÏòÓĞ¹¦µçÄÜ
-        HT7032L_Reg[r_All_EnergyPos_Pt]  = HT7032L_24Bit_Read_Once(r_All_EnergyPos_Pt);  // T ÏàÈ«²¨ÕıÏòÓĞ¹¦µçÄÜ
+    else if(12 == Meas_Read_Cnt%25){   // 240msè¯»å–ä¸€æ¬¡
+        HT7032L_Reg[r_All_EnergyPos_Pa]  = HT7032L_24Bit_Read_Once(r_All_EnergyPos_Pa);  // A ç›¸å…¨æ³¢æ­£å‘æœ‰åŠŸç”µèƒ½
+        HT7032L_Reg[r_All_EnergyPos_Pb]  = HT7032L_24Bit_Read_Once(r_All_EnergyPos_Pb);  // B ç›¸å…¨æ³¢æ­£å‘æœ‰åŠŸç”µèƒ½
+        HT7032L_Reg[r_All_EnergyPos_Pc]  = HT7032L_24Bit_Read_Once(r_All_EnergyPos_Pc);  // C ç›¸å…¨æ³¢æ­£å‘æœ‰åŠŸç”µèƒ½
+        HT7032L_Reg[r_All_EnergyPos_Pt]  = HT7032L_24Bit_Read_Once(r_All_EnergyPos_Pt);  // T ç›¸å…¨æ³¢æ­£å‘æœ‰åŠŸç”µèƒ½
 
-        HT7032L_Reg[r_EnergyPos_Qa    ]  = HT7032L_24Bit_Read_Once(r_EnergyPos_Qa);      // A ÏàÕıÏòÎŞ¹¦µçÄÜ-È«²¨/»ù²¨¹²ÓÃ¿ÉÑ¡
-        HT7032L_Reg[r_EnergyPos_Qb    ]  = HT7032L_24Bit_Read_Once(r_EnergyPos_Qb);      // B ÏàÕıÏòÎŞ¹¦µçÄÜ-È«²¨/»ù²¨¹²ÓÃ¿ÉÑ¡
-        HT7032L_Reg[r_EnergyPos_Qc    ]  = HT7032L_24Bit_Read_Once(r_EnergyPos_Qc);      // C ÏàÕıÏòÎŞ¹¦µçÄÜ-È«²¨/»ù²¨¹²ÓÃ¿ÉÑ¡
-        HT7032L_Reg[r_EnergyPos_Qt    ]  = HT7032L_24Bit_Read_Once(r_EnergyPos_Qt);      // T ÏàÕıÏòÎŞ¹¦µçÄÜ-È«²¨/»ù²¨¹²ÓÃ¿ÉÑ¡
+        HT7032L_Reg[r_EnergyPos_Qa    ]  = HT7032L_24Bit_Read_Once(r_EnergyPos_Qa);      // A ç›¸æ­£å‘æ— åŠŸç”µèƒ½-å…¨æ³¢/åŸºæ³¢å…±ç”¨å¯é€‰
+        HT7032L_Reg[r_EnergyPos_Qb    ]  = HT7032L_24Bit_Read_Once(r_EnergyPos_Qb);      // B ç›¸æ­£å‘æ— åŠŸç”µèƒ½-å…¨æ³¢/åŸºæ³¢å…±ç”¨å¯é€‰
+        HT7032L_Reg[r_EnergyPos_Qc    ]  = HT7032L_24Bit_Read_Once(r_EnergyPos_Qc);      // C ç›¸æ­£å‘æ— åŠŸç”µèƒ½-å…¨æ³¢/åŸºæ³¢å…±ç”¨å¯é€‰
+        HT7032L_Reg[r_EnergyPos_Qt    ]  = HT7032L_24Bit_Read_Once(r_EnergyPos_Qt);      // T ç›¸æ­£å‘æ— åŠŸç”µèƒ½-å…¨æ³¢/åŸºæ³¢å…±ç”¨å¯é€‰
 
-        HT7032L_Reg[r_Energy_Sa       ]  = HT7032L_24Bit_Read_Once(r_Energy_Sa);         // A ÏàÊÓÔÚµçÄÜ-È«²¨/»ù²¨¹²ÓÃ¿ÉÑ¡
-        HT7032L_Reg[r_Energy_Sb       ]  = HT7032L_24Bit_Read_Once(r_Energy_Sb);         // B ÏàÊÓÔÚµçÄÜ-È«²¨/»ù²¨¹²ÓÃ¿ÉÑ¡
-        HT7032L_Reg[r_Energy_Sc       ]  = HT7032L_24Bit_Read_Once(r_Energy_Sc);         // C ÏàÊÓÔÚµçÄÜ-È«²¨/»ù²¨¹²ÓÃ¿ÉÑ¡
-        HT7032L_Reg[r_Energy_St       ]  = HT7032L_24Bit_Read_Once(r_Energy_St);         // T ÏàÊÓÔÚµçÄÜ-È«²¨/»ù²¨¹²ÓÃ¿ÉÑ¡
+        HT7032L_Reg[r_Energy_Sa       ]  = HT7032L_24Bit_Read_Once(r_Energy_Sa);         // A ç›¸è§†åœ¨ç”µèƒ½-å…¨æ³¢/åŸºæ³¢å…±ç”¨å¯é€‰
+        HT7032L_Reg[r_Energy_Sb       ]  = HT7032L_24Bit_Read_Once(r_Energy_Sb);         // B ç›¸è§†åœ¨ç”µèƒ½-å…¨æ³¢/åŸºæ³¢å…±ç”¨å¯é€‰
+        HT7032L_Reg[r_Energy_Sc       ]  = HT7032L_24Bit_Read_Once(r_Energy_Sc);         // C ç›¸è§†åœ¨ç”µèƒ½-å…¨æ³¢/åŸºæ³¢å…±ç”¨å¯é€‰
+        HT7032L_Reg[r_Energy_St       ]  = HT7032L_24Bit_Read_Once(r_Energy_St);         // T ç›¸è§†åœ¨ç”µèƒ½-å…¨æ³¢/åŸºæ³¢å…±ç”¨å¯é€‰
 
-        HT7032L_Reg[r_All_EnergyNeg_Pa]  = HT7032L_24Bit_Read_Once(r_All_EnergyNeg_Pa);  // A ÏàÈ«²¨·´ÏòÓĞ¹¦µçÄÜ
-        HT7032L_Reg[r_All_EnergyNeg_Pb]  = HT7032L_24Bit_Read_Once(r_All_EnergyNeg_Pb);  // B ÏàÈ«²¨·´ÏòÓĞ¹¦µçÄÜ
-        HT7032L_Reg[r_All_EnergyNeg_Pc]  = HT7032L_24Bit_Read_Once(r_All_EnergyNeg_Pc);  // C ÏàÈ«²¨·´ÏòÓĞ¹¦µçÄÜ
-        HT7032L_Reg[r_All_EnergyNeg_Pt]  = HT7032L_24Bit_Read_Once(r_All_EnergyNeg_Pt);  // T ÏàÈ«²¨·´ÏòÓĞ¹¦µçÄÜ
+        HT7032L_Reg[r_All_EnergyNeg_Pa]  = HT7032L_24Bit_Read_Once(r_All_EnergyNeg_Pa);  // A ç›¸å…¨æ³¢åå‘æœ‰åŠŸç”µèƒ½
+        HT7032L_Reg[r_All_EnergyNeg_Pb]  = HT7032L_24Bit_Read_Once(r_All_EnergyNeg_Pb);  // B ç›¸å…¨æ³¢åå‘æœ‰åŠŸç”µèƒ½
+        HT7032L_Reg[r_All_EnergyNeg_Pc]  = HT7032L_24Bit_Read_Once(r_All_EnergyNeg_Pc);  // C ç›¸å…¨æ³¢åå‘æœ‰åŠŸç”µèƒ½
+        HT7032L_Reg[r_All_EnergyNeg_Pt]  = HT7032L_24Bit_Read_Once(r_All_EnergyNeg_Pt);  // T ç›¸å…¨æ³¢åå‘æœ‰åŠŸç”µèƒ½
 
-        HT7032L_Reg[r_EnergyNeg_Qa    ]  = HT7032L_24Bit_Read_Once(r_EnergyNeg_Qa);      // A Ïà·´ÏòÎŞ¹¦µçÄÜ
-        HT7032L_Reg[r_EnergyNeg_Qb    ]  = HT7032L_24Bit_Read_Once(r_EnergyNeg_Qb);      // B Ïà·´ÏòÎŞ¹¦µçÄÜ
-        HT7032L_Reg[r_EnergyNeg_Qc    ]  = HT7032L_24Bit_Read_Once(r_EnergyNeg_Qc);      // C Ïà·´ÏòÎŞ¹¦µçÄÜ
-        HT7032L_Reg[r_EnergyNeg_Qt    ]  = HT7032L_24Bit_Read_Once(r_EnergyNeg_Qt);      // T Ïà·´ÏòÎŞ¹¦µçÄÜ
+        HT7032L_Reg[r_EnergyNeg_Qa    ]  = HT7032L_24Bit_Read_Once(r_EnergyNeg_Qa);      // A ç›¸åå‘æ— åŠŸç”µèƒ½
+        HT7032L_Reg[r_EnergyNeg_Qb    ]  = HT7032L_24Bit_Read_Once(r_EnergyNeg_Qb);      // B ç›¸åå‘æ— åŠŸç”µèƒ½
+        HT7032L_Reg[r_EnergyNeg_Qc    ]  = HT7032L_24Bit_Read_Once(r_EnergyNeg_Qc);      // C ç›¸åå‘æ— åŠŸç”µèƒ½
+        HT7032L_Reg[r_EnergyNeg_Qt    ]  = HT7032L_24Bit_Read_Once(r_EnergyNeg_Qt);      // T ç›¸åå‘æ— åŠŸç”µèƒ½
 
         send_energy_deal_evt(MEAS_FLG_ENERGY_OK);
     }
@@ -588,19 +588,19 @@ void HT7032L_Cali_Setp(void)
         Cali_Step = 0;
     }
     else if (4 == Cali_Step) {
-        // ÎÂ¶ÈĞ£×¼
+        // æ¸©åº¦æ ¡å‡†
         Cali_Step = 0;
     }
-    else if (5 == Cali_Step) {  // Ğ¡ĞÅºÅoffsetĞ£×¼
+    else if (5 == Cali_Step) {  // å°ä¿¡å·offsetæ ¡å‡†
         Meas_Poffset_Calibration(&Meas_Cfg);
         Cali_Step = 0;
     }
-    else if (6 == Cali_Step) {  // Ğ¡ĞÅºÅoffsetĞ£×¼
+    else if (6 == Cali_Step) {  // å°ä¿¡å·offsetæ ¡å‡†
         Meas_Qoffset_Calibration(&Meas_Cfg);
         HT7032L_Sample_Cfg_Init();
         Cali_Step = 0;
     }
-    else if (7 == Cali_Step) {  // ÓĞĞ§ÖµoffsetĞ£×¼
+    else if (7 == Cali_Step) {  // æœ‰æ•ˆå€¼offsetæ ¡å‡†
         Meas_RMSoffset_Calibration(&Meas_Cfg);
         Cali_Step = 0;
     }
@@ -642,10 +642,10 @@ void measurement_entry(void *parameter)
         }
         if(meas_e_flg & MEAS_FLG_COMBUFFER_READ_0) {
             Meas_Read();
-            // µôµç¼ì²â
+            // æ‰ç”µæ£€æµ‹
             // if(is_power_down())
             // {
-            //     // ADDR = 0x482, EMU ÖĞ¶ÏÊ¹ÄÜ¼Ä´æÆ÷ 3
+            //     // ADDR = 0x482, EMU ä¸­æ–­ä½¿èƒ½å¯„å­˜å™¨ 3
             //     EMUIE3.ComBuf_ReadIE = 0;
             //     HT7032L_32Bit_Write(w_EMUIE3, EMUIE3.val);
 
@@ -653,8 +653,8 @@ void measurement_entry(void *parameter)
             //         send_energy_deal_evt(MEAS_FLG_ENERGY_SAVE_IMMEDIATELY);
             //     }
 
-            //     TM74HC595_Out_GPIO_Set(KO_01, 0, 0);  // ¿ª³ö2
-            //     TM74HC595_Out_GPIO_Set(KO_02, 0, 1);  // ¿ª³ö1
+            //     TM74HC595_Out_GPIO_Set(KO_01, 0, 0);  // å¼€å‡º2
+            //     TM74HC595_Out_GPIO_Set(KO_02, 0, 1);  // å¼€å‡º1
 
             //     rt_kprintf("power down, stop Meter function\n");
             //     write_ac_power_status(POWER_NONE);

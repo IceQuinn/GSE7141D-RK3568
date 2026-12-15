@@ -10,12 +10,12 @@
 #include <stdio.h>
 #include <time.h>
 
-// Çë¸ù¾ÝÊ¹ÓÃµÄÄÚºË»ò²Ù×÷ÏµÍ³¾ö¶¨
-#define OS_RTTHREAD         0   // »ùÓÚRT-Thread²Ù×÷ÏµÍ³
-#define OS_KEIL_NANO        0   // »ùÓÚKEIL¿âº¯Êý°æ±¾
-#define OS_KEIL_HAL         0   // »ùÓÚKEIL HAL¿âº¯Êý°æ±¾
-#define OS_OPENHARMONY      0   // »ùÓÚOpenHarmony²Ù×÷ÏµÍ³
-#define OS_RK3568_RTTHREAD  1   // »ùÓÚRK3568 RT-Thread²Ù×÷ÏµÍ³
+// è¯·æ ¹æ®ä½¿ç”¨çš„å†…æ ¸æˆ–æ“ä½œç³»ç»Ÿå†³å®š
+#define OS_RTTHREAD         0   // åŸºäºŽRT-Threadæ“ä½œç³»ç»Ÿ
+#define OS_KEIL_NANO        0   // åŸºäºŽKEILåº“å‡½æ•°ç‰ˆæœ¬
+#define OS_KEIL_HAL         0   // åŸºäºŽKEIL HALåº“å‡½æ•°ç‰ˆæœ¬
+#define OS_OPENHARMONY      0   // åŸºäºŽOpenHarmonyæ“ä½œç³»ç»Ÿ
+#define OS_RK3568_RTTHREAD  1   // åŸºäºŽRK3568 RT-Threadæ“ä½œç³»ç»Ÿ
 
 #if OS_RTTHREAD
 #include "drv_common.h"
@@ -62,13 +62,13 @@
 
 #define PROJECT_NAME    "CEP-REALTIME-SAMPLE"
 
-const APP_Version g_app_version  = {1, 0, 0, 1};      // ÑÐ·¢ÄÚ²¿¹Ì¼þ°æ±¾£¨¶ÔÄÚ°æ±¾£©
-const APP_Version g_show_app_ver = {1, 0, 0, 1};        // ÑÐ·¢·¢²¼¹Ì¼þ°æ±¾£¨¶ÔÍâ°æ±¾£©
-char PHM_Ver[32] = "PHM V1.0.1.0 2025.07.01";           // µçºè°æ±¾ºÅ
-char app_firmware_ver_ascll[32]  = {0};                 //¹Ì¼þ°æ±¾ºÅÒÔ¼°¸üÐÂÈÕÆÚ
-char app_show_ver_ascll[32] = {0};                      //Èí¼þ°æ±¾ºÅÒÑ¾­¸üÐÂÈÕÆÚ
+const APP_Version g_app_version  = {1, 0, 0, 1};      // ç ”å‘å†…éƒ¨å›ºä»¶ç‰ˆæœ¬ï¼ˆå¯¹å†…ç‰ˆæœ¬ï¼‰
+const APP_Version g_show_app_ver = {1, 0, 0, 1};        // ç ”å‘å‘å¸ƒå›ºä»¶ç‰ˆæœ¬ï¼ˆå¯¹å¤–ç‰ˆæœ¬ï¼‰
+char PHM_Ver[32] = "PHM V1.0.1.0 2025.07.01";           // ç”µé¸¿ç‰ˆæœ¬å·
+char app_firmware_ver_ascll[32]  = {0};                 //å›ºä»¶ç‰ˆæœ¬å·ä»¥åŠæ›´æ–°æ—¥æœŸ
+char app_show_ver_ascll[32] = {0};                      //è½¯ä»¶ç‰ˆæœ¬å·å·²ç»æ›´æ–°æ—¥æœŸ
 
-const ModBus_Version g_modbus_version = {1, 0};         //ModBus°æ±¾
+const ModBus_Version g_modbus_version = {1, 0};         //ModBusç‰ˆæœ¬
 
 project_date hardware_date;
 
@@ -88,13 +88,13 @@ void check_compile_time(void)
 
 void show_ctu_msg(void)
 {
-     /* ´òÓ¡×°ÖÃÃû³Æ */
+     /* æ‰“å°è£…ç½®åç§° */
     printf_project_name();
 
-    /* ´òÓ¡±àÒëÊ±¼ä */
+    /* æ‰“å°ç¼–è¯‘æ—¶é—´ */
     check_compile_time();
 
-    /* ÑÐ·¢ÄÚ²¿¹Ì¼þ°æ±¾£¨¶ÔÄÚ°æ±¾£© */
+    /* ç ”å‘å†…éƒ¨å›ºä»¶ç‰ˆæœ¬ï¼ˆå¯¹å†…ç‰ˆæœ¬ï¼‰ */
     rt_sprintf(app_firmware_ver_ascll, "%d.%d.%d.%d %02d-%02d-%02d",
                 g_app_version.major_version_number,
                 g_app_version.minor_version_number,
@@ -105,7 +105,7 @@ void show_ctu_msg(void)
                 hardware_date.hardware_day);
     LOG_D("FIRMWARE VER:  %s", app_firmware_ver_ascll);
 
-    /* ÑÐ·¢·¢²¼¹Ì¼þ°æ±¾£¨¶ÔÍâ°æ±¾£© */
+    /* ç ”å‘å‘å¸ƒå›ºä»¶ç‰ˆæœ¬ï¼ˆå¯¹å¤–ç‰ˆæœ¬ï¼‰ */
     rt_sprintf(app_show_ver_ascll, "%d.%d.%d.%d %02d-%02d-%02d",
             g_show_app_ver.major_version_number,
             g_show_app_ver.minor_version_number,
@@ -217,7 +217,7 @@ check_save_sta_typedef check_save_sta;
 uint32_t Power_UP_Time = 0;
 uint32_t Power_Down_Time = 0;
 
-// ¼ÇÂ¼ÉÏµçÊ±¼ä
+// è®°å½•ä¸Šç”µæ—¶é—´
 void Sys_Run_Time_Init(void)
 {
     if(0 == Power_UP_Time)
@@ -226,7 +226,7 @@ void Sys_Run_Time_Init(void)
     }
 }
 
-// ¼ÇÂ¼µôµçÊ±¼ä
+// è®°å½•æŽ‰ç”µæ—¶é—´
 void Sys_Power_Down_CB(void)
 {
     if(0 == Power_Down_Time)
@@ -235,7 +235,7 @@ void Sys_Power_Down_CB(void)
     }
 }
 
-// ÊÇ·ñµôµç
+// æ˜¯å¦æŽ‰ç”µ
 int32_t is_power_down(void)
 {
     if(Power_Down_Time){
@@ -246,10 +246,10 @@ int32_t is_power_down(void)
     }
 }
 
-// Ñ¯ÎÊµôµçºó»¹ÄÜ·ñ¼ÌÐø¹¤×÷
+// è¯¢é—®æŽ‰ç”µåŽè¿˜èƒ½å¦ç»§ç»­å·¥ä½œ
 int32_t is_power_down_legal_work(void)
 {
-    // ³¬¹ý8·ÖÖÓ£¬²¢ÇÒÔÚ8·Ö30sÄÚ£¬¹¦ÄÜ¿ÉÕý³£ÔËÐÐ
+    // è¶…è¿‡8åˆ†é’Ÿï¼Œå¹¶ä¸”åœ¨8åˆ†30så†…ï¼ŒåŠŸèƒ½å¯æ­£å¸¸è¿è¡Œ
     if(((Power_Down_Time - Power_UP_Time) > DO_NOT_SAVE_TIME) && ((time(NULL) - Power_Down_Time) < POWER_DOWN_SAVE_WIN))
     {
         return 1;

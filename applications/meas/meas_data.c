@@ -21,6 +21,7 @@
 #include "measurement.h"
 #include "logic_func.h"
 #include "ctu_cfg.h"
+#include "sys.h"
 
 #include "share_memory_cfg.h"
 
@@ -262,10 +263,11 @@ float cnt_id = 1;
 
 void meas_deal_float_loop(void)
 {
-    float float_val = 234.56f;
-    cnt_id += 0.1f;
-    g_ShowMeas_Float_Val.Device_ID = cnt_id;
-
+    cnt_id += 1;
+    g_ShowMeas_Float_Val.RTThread_Tick = cnt_id;
+    g_ShowMeas_Float_Val.RTThread_status = 0;
+    g_ShowMeas_Float_Val.RTThread_Ver = g_show_app_ver.build_number;
+    
     uint32_t tmp_ct = 1;
 
     if(1 == ctu_cfg.show_ctrl){
@@ -274,125 +276,7 @@ void meas_deal_float_loop(void)
     else {
         tmp_ct = g_PCT_N;
     }
-#if 0
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Device_ID]]     = cnt_id;
 
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Pa]]   = 1.0 * g_Show_Meas_Val.All_Power_Pa / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Pb]]   = 1.0 * g_Show_Meas_Val.All_Power_Pb / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Pc]]   = 1.0 * g_Show_Meas_Val.All_Power_Pc / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_PtP]]  = 1.0 * g_Show_Meas_Val.All_Power_PtP / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_PtN]]  = 1.0 * g_Show_Meas_Val.All_Power_PtN / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Qa]]   = 1.0 * g_Show_Meas_Val.All_Power_Qa / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Qb]]   = 1.0 * g_Show_Meas_Val.All_Power_Qb / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Qc]]   = 1.0 * g_Show_Meas_Val.All_Power_Qc / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_QP]]   = 1.0 * g_Show_Meas_Val.All_Power_QtP / tmp_ct; 
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_QN]]   = 1.0 * g_Show_Meas_Val.All_Power_QtN / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Sa]]   = 1.0 * g_Show_Meas_Val.All_Power_Sa / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Sb]]   = 1.0 * g_Show_Meas_Val.All_Power_Sb / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_Sc]]   = 1.0 * g_Show_Meas_Val.All_Power_Sc / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_Power_St]]   = 1.0 * g_Show_Meas_Val.All_Power_St / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_RMS_Ua]]     = 0.1 * g_Show_Meas_Val.All_RMS_Ua;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_RMS_Ub]]     = 0.1 * g_Show_Meas_Val.All_RMS_Ub;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_RMS_Uc]]     = 0.1 * g_Show_Meas_Val.All_RMS_Uc;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_RMS_Ia]]     = 0.001 * g_Show_Meas_Val.All_RMS_Ia / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_RMS_Ib]]     = 0.001 * g_Show_Meas_Val.All_RMS_Ib / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_RMS_Ic]]     = 0.001 * g_Show_Meas_Val.All_RMS_Ic / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_RMS_In]]     = 0.001 * g_Show_Meas_Val.All_RMS_In / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[RMS_Ut]]         = 0.1 * g_Show_Meas_Val.RMS_Ut;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[RMS_It]]         = 0.001 * g_Show_Meas_Val.RMS_It / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[RMS_UAB]]        = 0.1 * g_Show_Meas_Val.RMS_UAB;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[RMS_UBC]]        = 0.1 * g_Show_Meas_Val.RMS_UBC;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[RMS_UCA]]        = 0.1 * g_Show_Meas_Val.RMS_UCA;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[FreqUa]]         = 0.01 * g_Show_Meas_Val.FreqUa;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[FreqUb]]         = 0.01 * g_Show_Meas_Val.FreqUb;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[FreqUc]]         = 0.01 * g_Show_Meas_Val.FreqUc;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[FreqU]]          = 0.01 * g_Show_Meas_Val.FreqU;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_PFa]]        = 0.001 * g_Show_Meas_Val.All_PFa;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_PFb]]        = 0.001 * g_Show_Meas_Val.All_PFb;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_PFc]]        = 0.001 * g_Show_Meas_Val.All_PFc;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_PFt]]        = 0.001 * g_Show_Meas_Val.All_PFt;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUa]]            = 0.1 * g_Show_Meas_Val.YUa;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUb]]            = 0.1 * g_Show_Meas_Val.YUb;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUc]]            = 0.1 * g_Show_Meas_Val.YUc;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YIa]]            = 0.1 * g_Show_Meas_Val.YIa;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YIb]]            = 0.1 * g_Show_Meas_Val.YIb;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YIc]]            = 0.1 * g_Show_Meas_Val.YIc;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YIn]]            = 0.1 * g_Show_Meas_Val.YIn;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_EnergyPos_Pa]]   = 0.01 * g_Show_Meas_Val.All_EnergyPos_Pa / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_EnergyPos_Pb]]   = 0.01 * g_Show_Meas_Val.All_EnergyPos_Pb / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_EnergyPos_Pc]]   = 0.01 * g_Show_Meas_Val.All_EnergyPos_Pc / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_EnergyPos_Pt]]   = 0.01 * g_Show_Meas_Val.All_EnergyPos_Pt / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[EnergyPos_Qa]]       = 0.01 * g_Show_Meas_Val.EnergyPos_Qa / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[EnergyPos_Qb]]       = 0.01 * g_Show_Meas_Val.EnergyPos_Qb / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[EnergyPos_Qc]]       = 0.01 * g_Show_Meas_Val.EnergyPos_Qc / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[EnergyPos_Qt]]       = 0.01 * g_Show_Meas_Val.EnergyPos_Qt / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Energy_Sa]]          = 0.01 * g_Show_Meas_Val.Energy_Sa / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Energy_Sb]]          = 0.01 * g_Show_Meas_Val.Energy_Sb / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Energy_Sc]]          = 0.01 * g_Show_Meas_Val.Energy_Sc / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Energy_St]]          = 0.01 * g_Show_Meas_Val.Energy_St / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_EnergyNeg_Pa]]   = 0.01 * g_Show_Meas_Val.All_EnergyNeg_Pa / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_EnergyNeg_Pb]]   = 0.01 * g_Show_Meas_Val.All_EnergyNeg_Pb / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_EnergyNeg_Pc]]   = 0.01 * g_Show_Meas_Val.All_EnergyNeg_Pc / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[All_EnergyNeg_Pt]]   = 0.01 * g_Show_Meas_Val.All_EnergyNeg_Pt / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[EnergyNeg_Qa]]       = 0.01 * g_Show_Meas_Val.EnergyNeg_Qa / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[EnergyNeg_Qb]]       = 0.01 * g_Show_Meas_Val.EnergyNeg_Qb / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[EnergyNeg_Qc]]       = 0.01 * g_Show_Meas_Val.EnergyNeg_Qc / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[EnergyNeg_Qt]]       = 0.01 * g_Show_Meas_Val.EnergyNeg_Qt / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Fund_RMS_Ua]]        = 0.1 * g_Show_Meas_Val.Fund_RMS_Ua;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Fund_RMS_Ub]]        = 0.1 * g_Show_Meas_Val.Fund_RMS_Ub;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Fund_RMS_Uc]]        = 0.1 * g_Show_Meas_Val.Fund_RMS_Uc;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Fund_RMS_Ia]]        = 0.001 * g_Show_Meas_Val.Fund_RMS_Ia / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Fund_RMS_Ib]]        = 0.001 * g_Show_Meas_Val.Fund_RMS_Ib / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Fund_RMS_Ic]]        = 0.001 * g_Show_Meas_Val.Fund_RMS_Ic / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[Fund_RMS_In]]        = 0.001 * g_Show_Meas_Val.Fund_RMS_In / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUab]]               = 0.1 * g_Show_Meas_Val.YUab;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUbc]]               = 0.1 * g_Show_Meas_Val.YUbc;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUca]]               = 0.1 * g_Show_Meas_Val.YUca;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUaUb]]              = 0.1 * g_Show_Meas_Val.YUaUb;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUcUa]]              = 0.1 * g_Show_Meas_Val.YUcUa;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUbUc]]              = 0.1 * g_Show_Meas_Val.YUbUc;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUaIa]]              = 0.1 * g_Show_Meas_Val.YUaIa;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUbIb]]              = 0.1 * g_Show_Meas_Val.YUbIb;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[YUcIc]]              = 0.1 * g_Show_Meas_Val.YUcIc;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[U_Pos]]              = 0.1 * g_Show_Meas_Val.U_Pos;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[U_Neg]]              = 0.1 * g_Show_Meas_Val.U_Neg;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[U_Zero]]             = 0.1 * g_Show_Meas_Val.U_Zero;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[I_Pos]]              = 0.001 * g_Show_Meas_Val.I_Pos / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[I_Neg]]              = 0.001 * g_Show_Meas_Val.I_Neg / tmp_ct;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[I_Zero]]             = 0.001 * g_Show_Meas_Val.I_Zero / tmp_ct;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[ua_deviation]]       = 0.01 * g_Show_Meas_Val.ua_deviation;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[ub_deviation]]       = 0.01 * g_Show_Meas_Val.ub_deviation;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[uc_deviation]]       = 0.01 * g_Show_Meas_Val.uc_deviation;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[I_Unbalance_Neg]]    = 0.01 * g_Show_Meas_Val.I_Unbalance_Neg;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[I_Unbalance_Zero]]   = 0.01 * g_Show_Meas_Val.I_Unbalance_Zero;
-
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[U_Unbalance_Neg]]    = 0.01 * g_Show_Meas_Val.U_Unbalance_Neg;
-    shm_up_cfg.shm_up_val[shm_up_cfg.shm_up_idx[U_Unbalance_Zero]]   = 0.01 * g_Show_Meas_Val.U_Unbalance_Zero;    
-#endif
 #if 1
     g_ShowMeas_Float_Val.All_Power_Pa   = 1.0 * g_Show_Meas_Val.All_Power_Pa / tmp_ct;
     g_ShowMeas_Float_Val.All_Power_Pb   = 1.0 * g_Show_Meas_Val.All_Power_Pb / tmp_ct;

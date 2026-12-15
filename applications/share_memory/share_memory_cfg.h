@@ -9,7 +9,9 @@
 
 // 共享内存上行数据模型名称
 enum{
-    Device_ID,      // 设备ID
+    RTThread_Tick,      // 裸核心跳
+    RTThread_status,    // 系统运行状态
+    RTThread_Ver,       // 裸核软件版本
     All_Power_Pa,   // A相全波有功功率
     All_Power_Pb,   // B相全波有功功率
     All_Power_Pc,   // C相全波有功功率

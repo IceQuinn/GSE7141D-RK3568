@@ -4,142 +4,11 @@
 #include <stdint.h>
 
 #include "shm_interface.h"//共享内存结构
-#if 0
-enum SHM_860_DOWN_DATA_IDX
-{
-    DEVICE_ID,      // Device_ID 读出为 0x7232A0
-    ALL_POWER_PA,   // A 相全波有功功率 Q1.31
-    ALL_POWER_PB,
-    ALL_POWER_PC,
-    ALL_POWER_PT,  // 合相全波正向有功功率 Q1.31
-    ALL_POWER_PTN,  // 合相全波反向有功功率 Q1.31
 
-    ALL_POWER_QA,   // A 相全波无功功率 Q1.31
-    ALL_POWER_QB,
-    ALL_POWER_QC,
-    ALL_POWER_QTP,  // 合相全波正向无功功率 Q1.31
-    ALL_POWER_QTN,  // 合相全波反向无功功率 Q1.31
-
-    ALL_POWER_SA,   // A 相全波视在功率 Q1.31
-    ALL_POWER_SB,
-    ALL_POWER_SC,
-    ALL_POWER_ST,   // 合相全波视在功率 Q1.31
-
-    ALL_RMS_UA,    // A 相全波电压有效值
-    ALL_RMS_UB,    // B 相全波电压有效值
-    ALL_RMS_UC,    // C 相全波电压有效值
-
-    ALL_RMS_IA,    // A 相全波电流有效值
-    ALL_RMS_IB,    // B 相全波电流有效值
-    ALL_RMS_IC,    // C 相全波电流有效值
-    ALL_RMS_IN,    // 合线全波电流有效值
-
-    RMS_UT,        // 电压矢量和有效值-全波/基波共用可选
-    RMS_IT,        // 电流矢量和有效值-全波/基波共用可选
-
-    RMS_UAB,       // AB 线电压有效值-全波/基波共用可选
-    RMS_UBC,       // BC 线电压有效值-全波/基波共用可选
-    RMS_UCA,       // CA 线电压有效值-全波/基波共用可选
-
-    FREQUA,        // A 相电压频率
-    FREQUB,        // B 相电压频率
-    FREQUC,        // C 相电压频率
-    FREQU,         // 合相电压频率
-
-    ALL_PFA,       // A 相全波功率因数
-    ALL_PFB,       // B 相全波功率因数
-    ALL_PFC,       // C 相全波功率因数
-    ALL_PFT,       // 合相全波功率因数
-
-    YUA,           // A 相电压角度-全波/基波共用可选
-    YUB,           // B 相电压角度-全波/基波共用可选
-    YUC,           // C 相电压角度-全波/基波共用可选
-
-    YIA,           // A 相电流角度-全波/基波共用可选
-    YIB,           // B 相电流角度-全波/基波共用可选
-    YIC,           // C 相电流角度-全波/基波共用可选
-    YIN,           // 合线电流角度-全波/基波共用可选
-
-
-    ALL_ENERGYPOS_PA,  // A 相全波正向有功电能
-    ALL_ENERGYPOS_PB,  // B 相全波正向有功电能
-    ALL_ENERGYPOS_PC,  // C 相全波正向有功电能
-    ALL_ENERGYPOS_PT,  // T 相全波正向有功电能
-
-    ENERGYPOS_QA,      // A 相正向无功电能-全波/基波共用可选
-    ENERGYPOS_QB,      // B 相正向无功电能-全波/基波共用可选
-    ENERGYPOS_QC,      // C 相正向无功电能-全波/基波共用可选
-    ENERGYPOS_QT,      // T 相正向无功电能-全波/基波共用可选
-
-    ENERGY_SA,         // A 相视在电能-全波/基波共用可选
-    ENERGY_SB,         // B 相视在电能-全波/基波共用可选
-    ENERGY_SC,         // C 相视在电能-全波/基波共用可选
-    ENERGY_ST,         // T 相视在电能-全波/基波共用可选
-
-    ALL_ENERGYNEG_PA,         // A 相全波反向有功电能
-    ALL_ENERGYNEG_PB,         // B 相全波反向有功电能
-    ALL_ENERGYNEG_PC,         // C 相全波反向有功电能
-    ALL_ENERGYNEG_PT,         // T 相全波反向有功电能
-
-    ENERGYNEG_QA,         // A 相反向无功电能
-    ENERGYNEG_QB,         // B 相反向无功电能
-    ENERGYNEG_QC,         // C 相反向无功电能
-    ENERGYNEG_QT,         // T 相反向无功电能
-
-
-    FUND_RMS_UA,           // A 相基波电压有效值
-    FUND_RMS_UB,           // B 相基波电压有效值
-    FUND_RMS_UC,           // C 相基波电压有效值
-
-    FUND_RMS_IA,           // A 相基波电流有效值 Q0.23
-    FUND_RMS_IB,           // B 相基波电流有效值 Q0.23
-    FUND_RMS_IC,           // C 相基波电流有效值 Q0.23
-    FUND_RMS_IN,           // 零线基波电流有效值 Q0.23
-
-
-    YUAB,          // AB 相电压角度
-    YUBC,          // BC 相电压角度
-    YUCA,          // CA 相电压角度
-
-    YUAUB,             //UAUB相位角
-    YUCUA,             //UCUA相位角
-    YUBUC,             //UBUC相位角
-
-    YUAIA,             // A 相电压电流角度
-    YUBIB,             // B 相电压电流角度
-    YUCIC,             // C 相电压电流角度
-
-    U_POS,                 //电压正序
-    U_NEG,                 //电压负序
-    U_ZERO,                //电压零序
-    I_POS,                 //电流正序
-    I_NEG,                 //电流负序
-    I_ZERO,                //电流零序
-
-    UA_DEVIATION,             //A相电压偏差
-    UB_DEVIATION,             //B相电压偏差
-    UC_DEVIATION,             //C相电压偏差
-
-    I_UNBALANCE_NEG,       //电流负序不平衡度
-    I_UNBALANCE_ZERO,      //电流零序不平衡度
-    U_UNBALANCE_NEG,       //电压负序不平衡度
-    U_UNBALANCE_ZERO,      //电压零序不平衡度
-
-    KO_SET1,             // 开出控制-1相
-    KO_SET2,             // 开出控制-2相
-    KO_SET3,             // 开出控制-3相
-    KO_SET4,             // 开出控制-4相
-    KO_SET5,             // 开出控制-5相
-    KO_SET6,             // 开出控制-6相
-    KO_SET7,             // 开出控制-7相
-    KO_SET8,             // 开出控制-8相
-    KO_SET9,             // 开出控制-9相
-    KO_SET10,            // 开出控制-10相
-    SHM_860_DOWN_DATA_MAX,
-};
-#endif
 enum SHM_SETTING1
 {
+    para1_flg ,        // 参数1标志位
+
     CTU_CFG_SHOW_CTRL_,    // 显示配置 1：显示一次值，2：显示二次值
 
     CTU_CFG_DI_DELAY_1,     // DI去抖时间
@@ -258,6 +127,7 @@ enum SHM_SETTING1
 
 enum SHM_SETTING2
 {
+    para2_flg,        // 参数2标志位
     RELAY_COE_UA = 0,     // 保护电压校准系数
     RELAY_COE_UB,
     RELAY_COE_UC,

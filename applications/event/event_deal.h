@@ -20,8 +20,8 @@
 
 enum
 {
-    EVT_RESET,    // 事件动作
-    EVT_SET,      // 事件复归
+    EVT_RESET,    // 事件复归
+    EVT_SET,      // 事件动作
 };
 
 
@@ -29,23 +29,24 @@ enum
 
 struct act_val_str
 {
-    uint8_t  phase;     //故障相别
-    uint16_t act_v_ua;
-    uint16_t act_v_ub;
-    uint16_t act_v_uc;
-    uint32_t act_v_ia;
-    uint32_t act_v_ib;
-    uint32_t act_v_ic;
-    uint32_t act_v_3i0;
+    uint8_t  phase;     //故障相别， bit0: A相， bit1: B相， bit2: C相，
+    uint16_t act_v_ua;  // A相动作值，单位:0.1V，   实际值=act_v_ua*0.1
+    uint16_t act_v_ub;  // B相动作值，单位:0.1V，   实际值=act_v_ub*0.1
+    uint16_t act_v_uc;  // C相动作值，单位:0.1V，   实际值=act_v_uc*0.1
+    uint32_t act_v_ia;  // A相动作值，单位:0.001A， 实际值=act_v_ia*0.001A
+    uint32_t act_v_ib;  // B相动作值，单位:0.001A， 实际值=act_v_ib*0.001A
+    uint32_t act_v_ic;  // C相动作值，单位:0.001A， 实际值=act_v_ic*0.001A
+    uint32_t act_v_3i0; // 3I0动作值，单位:0.001A，实际值=act_v_3i0*0.001A
 };
 
 struct Event_Str // 28字节
 {
-    uint16_t event_id;      //事件类型
-    uint16_t event_type;    //事件序号
+    uint16_t event_idx;     //事件索引累加递增
+    uint16_t event_id;      //事件序号
+    uint16_t event_type;    //事件分类  1:裸核事件(目前仅一类事件)
     uint32_t times;         //事件触发时间
     uint16_t ms;            //事件触发时间-ms
-    uint16_t val;           //动作值
+    uint16_t val;           //动作值，0: 事件复归，1: 事件动作
     struct act_val_str act_val; //动作测量值
 };
 

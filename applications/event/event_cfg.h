@@ -31,17 +31,14 @@ extern uint32_t Event_Table_Size;
 /* 事件分类 */
 enum
 {
-    EVT_CLASS_RELAY,    // 保护事项
-    EVT_CLASS_KI_KO,       // 开关量变位
-    EVT_CLASS_SELF_CHECK,       // 自检事项
-    EVT_CLASS_OPERATE,    // 操作事项
+    EVT_CLASS_BAER_CORE,    // 裸核事件
 
     EVT_CLASS_MAX,
 };
 
 
 
-enum EVENT_TYPE_2
+enum EVENT_ID_2
 {
     // 遥信事件，事件类型1
     ETP_KO1     = 1,  // 开出1
