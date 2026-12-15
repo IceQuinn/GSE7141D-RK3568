@@ -537,6 +537,8 @@ enum{
 // 共享内存下行数据模型名称
 enum {
     // 上行控制
+    Timestamp,        // 时间戳
+
     INV_PWR_CTRL01,        // 逆变器控制01
     INV_PWR_CTRL02,        // 逆变器控制02
     INV_PWR_CTRL03,        // 逆变器控制03

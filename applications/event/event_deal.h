@@ -14,6 +14,7 @@
 #include <rtdevice.h>
 #include "event_cfg.h"
 #include <time.h>
+#include <stddef.h>
 
 #define EVENTS_VER              1
 #define MAX_EVENT               256
@@ -115,6 +116,33 @@ typedef struct
 }UpEventTypeDef;
 
 #pragma pack() //一字节对齐
+
+/* 共享内存事件区单条事件的读取视图，布局与 64 字节裸数据一一对应。
+ * 该结构体放在 pack() 之后，使用自然对齐；读取时先 memcpy 到本类型局部变量，
+ * 再访问字段，避免直接从共享内存地址取未对齐的 32 位字段。
+ * 注意：依赖小端字节序，且添加字段时必须同步修改 EVT_SHM_* 布局和下方断言。 */
+typedef struct
+{
+    uint16_t event_id;
+    uint16_t event_type;
+    uint16_t val;
+    uint16_t phase;
+    uint32_t times;
+    uint16_t ms;
+    uint16_t act_v_ua;
+    uint16_t act_v_ub;
+    uint16_t act_v_uc;
+    uint32_t act_v_ia;
+    uint32_t act_v_ib;
+    uint32_t act_v_ic;
+    uint32_t act_v_3i0;
+    uint8_t  reserved[28];
+} evt_shm_rec_t;
+
+_Static_assert(sizeof(evt_shm_rec_t) == EVT_SHM_REC_LEN, "evt_shm_rec_t size mismatch");
+_Static_assert(offsetof(evt_shm_rec_t, times)    == 8,  "evt_shm_rec_t times offset mismatch");
+_Static_assert(offsetof(evt_shm_rec_t, act_v_ia) == 20, "evt_shm_rec_t ia offset mismatch");
+_Static_assert(offsetof(evt_shm_rec_t, act_v_3i0) == 32, "evt_shm_rec_t 3i0 offset mismatch");
 
 void Clear_All_Events(void);
 void Clear_Events_Type(uint16_t  event_class);

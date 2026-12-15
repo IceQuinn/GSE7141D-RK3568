@@ -206,6 +206,8 @@ struct shm_860data_quality_val_str
     char *name;         // 下行值模型名称
 };
 struct shm_860data_quality_val_str quality_val[] = {
+    {NULL, 0, NULL, 0.0f, TO_STR(Timestamp)},        // 时间戳
+
     {NULL, 0, NULL, 0.0f, TO_STR(INV_PWR_CTRL01)},
     {NULL, 0, NULL, 0.0f, TO_STR(INV_PWR_CTRL02)},
     {NULL, 0, NULL, 0.0f, TO_STR(INV_PWR_CTRL03)},

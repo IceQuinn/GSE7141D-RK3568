@@ -530,6 +530,8 @@ char *share_memory_cfg[SHARE_MEMORY_UP_SIZE] = {
 };
 
 char *share_memory_down_cfg[SHARE_MEMORY_DOWN_SIZE] = {
+    TO_STR(Timestamp),        // 时间戳
+
     TO_STR(INV_PWR_CTRL01),        // 逆变器功率控制01
     TO_STR(INV_PWR_CTRL02),        // 逆变器功率控制02
     TO_STR(INV_PWR_CTRL03),        // 逆变器功率控制03

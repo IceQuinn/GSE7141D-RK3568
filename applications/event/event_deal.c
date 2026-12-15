@@ -273,6 +273,7 @@ void Event_Shm_Show_Cmd(int argc, char **argv)
     uint8_t *pRec;
     uint8_t *pArea = getEvtAreaBase();
     const struct event_desc_map *pDesc;
+    evt_shm_rec_t rec;
 
     if (pArea == RT_NULL || getEvtAreaSize() < EVT_SHM_NEED_SIZE)
     {
@@ -291,20 +292,21 @@ void Event_Shm_Show_Cmd(int argc, char **argv)
     for (uint16_t i = 0; i < num; ++i)
     {
         pRec = pArea + EVT_SHM_TOTAL_LEN + i * EVT_SHM_REC_LEN;
-        pDesc = get_event_desc(pRec[0] | (pRec[1] << 8));
+        rt_memcpy(&rec, pRec, sizeof(rec));     // 拷到对齐的局部变量，避免未对齐访问
+        pDesc = get_event_desc(rec.event_id);
 
         rt_kprintf("[%03d] t=%d.%03d id=%d(%s) class=%d act=%d phase=%d ua=%d ub=%d uc=%d ia=%d ib=%d ic=%d 3i0=%d\n",
                 i + 1,
-                *(uint32_t *)(pRec + 8), pRec[12] | (pRec[13] << 8),
-                pRec[0] | (pRec[1] << 8), (pDesc == RT_NULL) ? "?" : pDesc->evt_desc,
-                pRec[2] | (pRec[3] << 8),
-                pRec[4] | (pRec[5] << 8),
-                pRec[6] | (pRec[7] << 8),
-                pRec[14] | (pRec[15] << 8),
-                pRec[16] | (pRec[17] << 8),
-                pRec[18] | (pRec[19] << 8),
-                *(uint32_t *)(pRec + 20), *(uint32_t *)(pRec + 24),
-                *(uint32_t *)(pRec + 28), *(uint32_t *)(pRec + 32));
+                rec.times, rec.ms,
+                rec.event_id, (pDesc == RT_NULL) ? "?" : pDesc->evt_desc,
+                rec.event_type,
+                rec.val,
+                rec.phase,
+                rec.act_v_ua,
+                rec.act_v_ub,
+                rec.act_v_uc,
+                rec.act_v_ia, rec.act_v_ib,
+                rec.act_v_ic, rec.act_v_3i0);
     }
 }
 MSH_CMD_EXPORT(Event_Shm_Show_Cmd, Show_Event_In_Shm);
