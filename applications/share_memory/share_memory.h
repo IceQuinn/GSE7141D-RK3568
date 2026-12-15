@@ -170,6 +170,7 @@ enum SHM_SETTING2
 
 
 void shm_init(void);
+void share_memory_evt_clear(void);
 
 tdsSetRamCalc* shm_get_setting1_ptr(void);
 tdsSetRamCalc* shm_get_setting2_ptr(void);

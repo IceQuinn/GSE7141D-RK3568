@@ -58,7 +58,7 @@ const user_thread_table_typedef user_thread_table[] = {
         // {"temp",        user_temp_thread,      RT_NULL,    4096,   29, 10},       /* 温度检测线程 */
         // {"led_run",         User_Led_Thread_Entry,  NULL,   2048,    25, 10},    /* LED灯运行线程 */
         // {"LED",             User_Led_Thread_Entry,  NULL,   1024,  25,  15},   /* 645解析线程 */
-        {"test",            test_thread_entry,      NULL,   1024,   20, 15},
+        // {"test",            test_thread_entry,      NULL,   1024,   20, 15},
 };
 
 void user_thread_init(void)
@@ -129,6 +129,3 @@ int main(int argc, char **argv)
 
     return RT_EOK;
 }
-
-
-

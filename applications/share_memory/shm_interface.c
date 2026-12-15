@@ -1,4 +1,4 @@
-﻿#include "shm_interface.h"
+#include "shm_interface.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -236,6 +236,21 @@ tdsEvtInfo *getAlmInfo(unsigned short index)
     return &m_pShmFrame->modle.almInfo[index];
 }
 
+//事件区缓冲地址，事件全量刷新直接在此地址上按字节写入，不经过任何数据结构
+uint8_t *getEvtAreaBase(void)
+{
+    if(m_pShmFrame == NULL) return NULL;
+
+    return (uint8_t *)&m_pShmFrame->shm_8600_data_frame.shm_Alm_ram;
+}
+
+//事件区可用字节数
+uint32_t getEvtAreaSize(void)
+{
+    if(m_pShmFrame == NULL) return 0;
+
+    return (uint32_t)sizeof (m_pShmFrame->shm_8600_data_frame.shm_Alm_ram);
+}
 
 
 // tdsEnergyFrame  * get_energy_frame()

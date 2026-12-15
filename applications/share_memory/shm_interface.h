@@ -1,4 +1,4 @@
-﻿#ifndef SHM_INTERFACE_H
+#ifndef SHM_INTERFACE_H
 #define SHM_INTERFACE_H
 #include "shm_struct.h"
 
@@ -175,6 +175,11 @@ int getSettingInitFlg();
 //事件推送接口
 void        pushActEvt(tdsActAlmRec * rec);
 void        pushAlmEvt(tdsActAlmRec * rec);
+
+//事件区缓冲直接返回裸地址（取自 shm_Alm_ram），不做结构体映射，调用方按字节写入
+//返回值为事件区起始地址，写入长度不能超过 getEvtAreaSize()
+uint8_t *   getEvtAreaBase(void);
+uint32_t    getEvtAreaSize(void);
 
 //裸核8100维护的共享内存第几区
 int updateCurrentReadCnt();

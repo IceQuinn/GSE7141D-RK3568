@@ -18,6 +18,9 @@
 #define EVENTS_VER              1
 #define MAX_EVENT               256
 
+/* 事件上送共享内存 */
+#define EVT_SHM_MAX_NUM         100     // 上送共享内存的最多事件条数
+
 enum
 {
     EVT_RESET,    // 事件复归
@@ -49,6 +52,31 @@ struct Event_Str // 28字节
     uint16_t val;           //动作值，0: 事件复归，1: 事件动作
     struct act_val_str act_val; //动作测量值
 };
+
+/*
+ * 事件区裸数据布局，直接按字节写在共享内存事件区地址上，不使用共享内存里的任何结构体
+ *   +0   : 事件总数        uint16   （最后写入，Linux 侧以此判断记录是否就绪）
+ *   +2   : 第一条事件，最新的一条
+ *   之后 : 第二条、第三条……从新到旧，最多 EVT_SHM_MAX_NUM 条
+ * 单条事件记录 EVT_SHM_REC_LEN 字节，字段按固定偏移、小端、1 字节对齐：
+ *   +0  event_id    uint16
+ *   +2  event_type  uint16
+ *   +4  val         uint16  0复归 1动作
+ *   +6  phase       uint16  bit0~2 对应 A/B/C 相，0xFFFF 无效
+ *   +8  times       uint32
+ *   +12 ms          uint16
+ *   +14 act_v_ua    uint16  单位 0.1V
+ *   +16 act_v_ub    uint16
+ *   +18 act_v_uc    uint16
+ *   +20 act_v_ia    uint32  单位 0.001A
+ *   +24 act_v_ib    uint32
+ *   +28 act_v_ic    uint32
+ *   +32 act_v_3i0   uint32
+ *   +36~+63 保留，填 0
+ */
+#define EVT_SHM_REC_LEN         64
+#define EVT_SHM_TOTAL_LEN       2
+#define EVT_SHM_NEED_SIZE       (EVT_SHM_TOTAL_LEN + EVT_SHM_REC_LEN * EVT_SHM_MAX_NUM)
 
 typedef struct
 {
@@ -102,6 +130,10 @@ int get_prev_event_idx(int evt_class, int cur_idx);
 uint16_t get_event_num(int evt_class);
 int16_t get_relatively_event_idx(int evt_class, int cur_idx);
 struct Event_Str* get_event(int evt_class, int event_page_idx);
+
+/* 事件上送共享内存 */
+int32_t Event_Shm_Refresh(void);
+uint16_t Event_Shm_GetTotal(void);
 
 //int32_t Send_Event_To_Cache(struct Event_Str *p_Event_Date);
 int32_t Send_Event_To_Cache(uint16_t event_id, uint16_t val, struct act_val_str *p_act_val);

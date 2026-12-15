@@ -47,6 +47,21 @@ struct shm_data_str{
 /// 李凡提供共享内存数据交互接口
 #define SHM_PHYS_ADDR 0x07800000
 
+// 上电清掉共享内存里的事件记录区，避免残留上一次运行的事件
+void share_memory_evt_clear(void)
+{
+    uint8_t  *pArea = getEvtAreaBase();
+    uint32_t  size  = getEvtAreaSize();
+
+    if (pArea == NULL || size == 0)
+    {
+        rt_kprintf("share_memory_evt_clear: evt area not ready\n");
+        return;
+    }
+
+    rt_memset(pArea, 0, size);
+    rt_kprintf("share_memory_evt_clear: %p, %d bytes\n", pArea, size);
+}
 
 void shm_init(void)
 {
@@ -64,6 +79,7 @@ void shm_init(void)
     rt_kprintf("shm is ready!\n");
 
     share_memory_model_init();
+    share_memory_evt_clear();
 }
 
 tdsSetRamCalc* shm_get_setting1_ptr(void)
@@ -405,4 +421,3 @@ void Share_Mem_Cmd(int argc, void** argv)
     }
 }
 MSH_CMD_EXPORT(Share_Mem_Cmd, share memory command);
-
