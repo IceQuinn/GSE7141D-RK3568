@@ -43,7 +43,7 @@ struct act_val_str
     uint32_t act_v_3i0; // 3I0动作值，单位:0.001A，实际值=act_v_3i0*0.001A
 };
 
-struct Event_Str // 28字节
+struct Event_Str // 37字节（pack(1)）
 {
     uint16_t event_idx;     //事件索引累加递增
     uint16_t event_id;      //事件序号
@@ -55,27 +55,22 @@ struct Event_Str // 28字节
 };
 
 /*
- * 事件区裸数据布局，直接按字节写在共享内存事件区地址上，不使用共享内存里的任何结构体
+ * 事件区裸数据布局：直接上送 struct Event_Str 本身（1 字节对齐，37 字节/条）
  *   +0   : 事件总数        uint16   （最后写入，Linux 侧以此判断记录是否就绪）
- *   +2   : 第一条事件，最新的一条
+ *   +2   : 第一条事件，最新的一条，内容为 struct Event_Str 的原样字节
  *   之后 : 第二条、第三条……从新到旧，最多 EVT_SHM_MAX_NUM 条
- * 单条事件记录 EVT_SHM_REC_LEN 字节，字段按固定偏移、小端、1 字节对齐：
- *   +0  event_id    uint16
- *   +2  event_type  uint16
- *   +4  val         uint16  0复归 1动作
- *   +6  phase       uint16  bit0~2 对应 A/B/C 相，0xFFFF 无效
- *   +8  times       uint32
- *   +12 ms          uint16
- *   +14 act_v_ua    uint16  单位 0.1V
- *   +16 act_v_ub    uint16
- *   +18 act_v_uc    uint16
- *   +20 act_v_ia    uint32  单位 0.001A
- *   +24 act_v_ib    uint32
- *   +28 act_v_ic    uint32
- *   +32 act_v_3i0   uint32
- *   +36~+63 保留，填 0
+ * 单条事件记录长度为 sizeof(struct Event_Str)，字段偏移与 5.10 节一致：
+ *   +0  event_idx   uint16
+ *   +2  event_id    uint16
+ *   +4  event_type  uint16
+ *   +6  times       uint32
+ *   +10 ms          uint16
+ *   +12 val         uint16
+ *   +14 act_val     struct act_val_str（phase +14，act_v_ua +15，act_v_ub +17，
+ *                   act_v_uc +19，act_v_ia +21，act_v_ib +25，act_v_ic +29，
+ *                   act_v_3i0 +33）
  */
-#define EVT_SHM_REC_LEN         64
+#define EVT_SHM_REC_LEN         37      // = sizeof(struct Event_Str)
 #define EVT_SHM_TOTAL_LEN       2
 #define EVT_SHM_NEED_SIZE       (EVT_SHM_TOTAL_LEN + EVT_SHM_REC_LEN * EVT_SHM_MAX_NUM)
 
@@ -117,32 +112,15 @@ typedef struct
 
 #pragma pack() //一字节对齐
 
-/* 共享内存事件区单条事件的读取视图，布局与 64 字节裸数据一一对应。
- * 该结构体放在 pack() 之后，使用自然对齐；读取时先 memcpy 到本类型局部变量，
- * 再访问字段，避免直接从共享内存地址取未对齐的 32 位字段。
- * 注意：依赖小端字节序，且添加字段时必须同步修改 EVT_SHM_* 布局和下方断言。 */
-typedef struct
-{
-    uint16_t event_id;
-    uint16_t event_type;
-    uint16_t val;
-    uint16_t phase;
-    uint32_t times;
-    uint16_t ms;
-    uint16_t act_v_ua;
-    uint16_t act_v_ub;
-    uint16_t act_v_uc;
-    uint32_t act_v_ia;
-    uint32_t act_v_ib;
-    uint32_t act_v_ic;
-    uint32_t act_v_3i0;
-    uint8_t  reserved[28];
-} evt_shm_rec_t;
-
-_Static_assert(sizeof(evt_shm_rec_t) == EVT_SHM_REC_LEN, "evt_shm_rec_t size mismatch");
-_Static_assert(offsetof(evt_shm_rec_t, times)    == 8,  "evt_shm_rec_t times offset mismatch");
-_Static_assert(offsetof(evt_shm_rec_t, act_v_ia) == 20, "evt_shm_rec_t ia offset mismatch");
-_Static_assert(offsetof(evt_shm_rec_t, act_v_3i0) == 32, "evt_shm_rec_t 3i0 offset mismatch");
+/* 上送布局即 struct Event_Str 原样字节，字段偏移固定不可改动；
+ * 事件区记录按 1 字节对齐存在非对齐字段，两侧均不得按默认对齐结构体直接解引用。 */
+_Static_assert(sizeof(struct Event_Str) == EVT_SHM_REC_LEN, "Event_Str size mismatch");
+_Static_assert(sizeof(struct act_val_str) == 23, "act_val_str size mismatch");
+_Static_assert(offsetof(struct Event_Str, event_id) == 2, "Event_Str event_id offset mismatch");
+_Static_assert(offsetof(struct Event_Str, times) == 6, "Event_Str times offset mismatch");
+_Static_assert(offsetof(struct Event_Str, act_val) == 14, "Event_Str act_val offset mismatch");
+_Static_assert(offsetof(struct act_val_str, act_v_ia) == 7, "act_val_str ia offset mismatch");
+_Static_assert(offsetof(struct act_val_str, act_v_3i0) == 19, "act_val_str 3i0 offset mismatch");
 
 void Clear_All_Events(void);
 void Clear_Events_Type(uint16_t  event_class);

@@ -56,3 +56,7 @@ dkms.conf
 
 
 Image/
+
+# Document build assets (Visio sources & helper scripts)
+doc/figures/
+doc/word_build/

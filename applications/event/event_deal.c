@@ -118,11 +118,9 @@ int32_t Send_Event_To_Cache(uint16_t event_id, uint16_t val, struct act_val_str 
 
 /*==========================================================================*/
 /*                    事件上送共享内存                                        */
-/*  直接取共享内存事件区地址，按裸数据布局逐字节写入，            */
-/*  不经过共享内存里的任何结构体                                          */
+/*  直接取共享内存事件区地址，按 struct Event_Str 原样逐条拷贝写入，         */
+/*  不经过共享内存里的任何结构体                                            */
 /*==========================================================================*/
-
-static uint8_t  s_evt_rec_buf[EVT_SHM_REC_LEN];                 // 单条事件记录打包缓冲
 
 /* 所有分类事件条数之和 */
 uint16_t Event_Shm_GetTotal(void)
@@ -140,62 +138,11 @@ uint16_t Event_Shm_GetTotal(void)
     return (uint16_t)total;
 }
 
-/* 按固定偏移把单条事件写成裸数据，字段按小端存放 */
-static void evt_shm_pack(const struct Event_Str *p_evt, uint8_t *p_out)
-{
-    rt_memset(p_out, 0, EVT_SHM_REC_LEN);
-
-    p_out[0]  = (uint8_t)(p_evt->event_id & 0xFF);
-    p_out[1]  = (uint8_t)(p_evt->event_id >> 8);
-    p_out[2]  = (uint8_t)(p_evt->event_type & 0xFF);
-    p_out[3]  = (uint8_t)(p_evt->event_type >> 8);
-    p_out[4]  = (uint8_t)(p_evt->val & 0xFF);
-    p_out[5]  = (uint8_t)(p_evt->val >> 8);
-    p_out[6]  = (uint8_t)(p_evt->act_val.phase & 0xFF);
-    p_out[7]  = (uint8_t)(p_evt->act_val.phase >> 8);
-
-    p_out[8]  = (uint8_t)(p_evt->times & 0xFF);
-    p_out[9]  = (uint8_t)((p_evt->times >> 8) & 0xFF);
-    p_out[10] = (uint8_t)((p_evt->times >> 16) & 0xFF);
-    p_out[11] = (uint8_t)((p_evt->times >> 24) & 0xFF);
-
-    p_out[12] = (uint8_t)(p_evt->ms & 0xFF);
-    p_out[13] = (uint8_t)(p_evt->ms >> 8);
-
-    p_out[14] = (uint8_t)(p_evt->act_val.act_v_ua & 0xFF);
-    p_out[15] = (uint8_t)(p_evt->act_val.act_v_ua >> 8);
-    p_out[16] = (uint8_t)(p_evt->act_val.act_v_ub & 0xFF);
-    p_out[17] = (uint8_t)(p_evt->act_val.act_v_ub >> 8);
-    p_out[18] = (uint8_t)(p_evt->act_val.act_v_uc & 0xFF);
-    p_out[19] = (uint8_t)(p_evt->act_val.act_v_uc >> 8);
-
-    p_out[20] = (uint8_t)(p_evt->act_val.act_v_ia & 0xFF);
-    p_out[21] = (uint8_t)((p_evt->act_val.act_v_ia >> 8) & 0xFF);
-    p_out[22] = (uint8_t)((p_evt->act_val.act_v_ia >> 16) & 0xFF);
-    p_out[23] = (uint8_t)((p_evt->act_val.act_v_ia >> 24) & 0xFF);
-
-    p_out[24] = (uint8_t)(p_evt->act_val.act_v_ib & 0xFF);
-    p_out[25] = (uint8_t)((p_evt->act_val.act_v_ib >> 8) & 0xFF);
-    p_out[26] = (uint8_t)((p_evt->act_val.act_v_ib >> 16) & 0xFF);
-    p_out[27] = (uint8_t)((p_evt->act_val.act_v_ib >> 24) & 0xFF);
-
-    p_out[28] = (uint8_t)(p_evt->act_val.act_v_ic & 0xFF);
-    p_out[29] = (uint8_t)((p_evt->act_val.act_v_ic >> 8) & 0xFF);
-    p_out[30] = (uint8_t)((p_evt->act_val.act_v_ic >> 16) & 0xFF);
-    p_out[31] = (uint8_t)((p_evt->act_val.act_v_ic >> 24) & 0xFF);
-
-    p_out[32] = (uint8_t)(p_evt->act_val.act_v_3i0 & 0xFF);
-    p_out[33] = (uint8_t)((p_evt->act_val.act_v_3i0 >> 8) & 0xFF);
-    p_out[34] = (uint8_t)((p_evt->act_val.act_v_3i0 >> 16) & 0xFF);
-    p_out[35] = (uint8_t)((p_evt->act_val.act_v_3i0 >> 24) & 0xFF);
-    // +36~+63 保留，已在开头清零
-}
-
 /*
  * 事件全量刷新到共享内存事件区
- *   事件区 +0  ：事件总数
- *   事件区 +2  ：最新一条事件，之后从新到旧，最多 EVT_SHM_MAX_NUM 条
- * 先写记录、最后写总数；只能由事件线程调用
+ *   事件区 +0  ：事件总数（最后写入）
+ *   事件区 +2  ：最新一条事件，之后从新到旧，每条 sizeof(struct Event_Str) 字节
+ * 只能由事件线程调用
  */
 int32_t Event_Shm_Refresh(void)
 {
@@ -250,9 +197,9 @@ int32_t Event_Shm_Refresh(void)
             break;          // 已无事件可取
         }
 
-        evt_shm_pack(get_event(pick, cur_idx[pick]), s_evt_rec_buf);
+        /* 按 struct Event_Str 原样整条拷贝，字段顺序与内部结构完全一致 */
         rt_memcpy(pArea + EVT_SHM_TOTAL_LEN + filled * EVT_SHM_REC_LEN,
-                s_evt_rec_buf, EVT_SHM_REC_LEN);
+                get_event(pick, cur_idx[pick]), EVT_SHM_REC_LEN);
 
         cur_idx[pick] = get_prev_event_idx(pick, cur_idx[pick]);   // 取下一条更旧的事件
         filled++;
@@ -273,7 +220,7 @@ void Event_Shm_Show_Cmd(int argc, char **argv)
     uint8_t *pRec;
     uint8_t *pArea = getEvtAreaBase();
     const struct event_desc_map *pDesc;
-    evt_shm_rec_t rec;
+    struct Event_Str rec;
 
     if (pArea == RT_NULL || getEvtAreaSize() < EVT_SHM_NEED_SIZE)
     {
@@ -292,21 +239,22 @@ void Event_Shm_Show_Cmd(int argc, char **argv)
     for (uint16_t i = 0; i < num; ++i)
     {
         pRec = pArea + EVT_SHM_TOTAL_LEN + i * EVT_SHM_REC_LEN;
-        rt_memcpy(&rec, pRec, sizeof(rec));     // 拷到对齐的局部变量，避免未对齐访问
+        rt_memcpy(&rec, pRec, sizeof(rec));     // 整条拷到本地再访问，兼容非对齐字段
         pDesc = get_event_desc(rec.event_id);
 
-        rt_kprintf("[%03d] t=%d.%03d id=%d(%s) class=%d act=%d phase=%d ua=%d ub=%d uc=%d ia=%d ib=%d ic=%d 3i0=%d\n",
+        rt_kprintf("[%03d] t=%u.%03u id=%u(%s) class=%u act=%u phase=%u ua=%u ub=%u uc=%u ia=%u ib=%u ic=%u 3i0=%u idx=%u\n",
                 i + 1,
-                rec.times, rec.ms,
-                rec.event_id, (pDesc == RT_NULL) ? "?" : pDesc->evt_desc,
-                rec.event_type,
-                rec.val,
-                rec.phase,
-                rec.act_v_ua,
-                rec.act_v_ub,
-                rec.act_v_uc,
-                rec.act_v_ia, rec.act_v_ib,
-                rec.act_v_ic, rec.act_v_3i0);
+                (unsigned)rec.times, (unsigned)rec.ms,
+                (unsigned)rec.event_id, (pDesc == RT_NULL) ? "?" : pDesc->evt_desc,
+                (unsigned)rec.event_type,
+                (unsigned)rec.val,
+                (unsigned)rec.act_val.phase,
+                (unsigned)rec.act_val.act_v_ua,
+                (unsigned)rec.act_val.act_v_ub,
+                (unsigned)rec.act_val.act_v_uc,
+                (unsigned)rec.act_val.act_v_ia, (unsigned)rec.act_val.act_v_ib,
+                (unsigned)rec.act_val.act_v_ic, (unsigned)rec.act_val.act_v_3i0,
+                (unsigned)rec.event_idx);
     }
 }
 MSH_CMD_EXPORT(Event_Shm_Show_Cmd, Show_Event_In_Shm);
